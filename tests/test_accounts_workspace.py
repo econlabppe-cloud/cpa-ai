@@ -189,3 +189,26 @@ def test_daily_cron_requests_only_old_charges_and_needs_the_secret(app, monkeypa
     assert TestClient(app).get("/api/v1/cron/daily", headers=auth).json()["requests_created"] == []  # לא כפול
     th = c.get(f"/api/v1/businesses/{b['id']}/threads").json()[0]
     assert "ישן" in c.get(f"/api/v1/threads/{th['id']}").json()["messages"][0]["body"]
+
+
+def test_upload_of_an_already_received_receipt_matches_the_existing_document(app):
+    c = admin_client(app)
+    b = c.post("/api/v1/businesses", headers=H, json={"name": "סטודיו", "vat_id": "037544129", "owner_name": "דנה"}).json()
+    files = {"files": ("inv.txt", TEXT.format(n=9).encode(), "text/plain")}
+    first = c.post(f"/api/v1/businesses/{b['id']}/documents/upload", headers=H, files=files).json()
+    tx = _bank(c, b["id"], amount=-50.0, desc="חיוב אחר")[0]  # סכום שונה: לא הותאם אוטומטית בייבוא
+    r = c.post(f"/api/v1/bank/{tx['id']}/upload", headers=H, files=files).json()
+    assert r["documents"] == [] and r.get("matched") is True
+    m = [t for t in c.get(f"/api/v1/businesses/{b['id']}/bank/unmatched").json()["transactions_without_document"]]
+    assert m == [] and first["documents"]
+
+
+def test_claude_client_uses_vercel_gateway_when_only_a_gateway_key_is_set(monkeypatch):
+    from cpa_ai.extraction import claude_llm
+    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CPA_AI_CLAUDE_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.delenv("AI_GATEWAY_API_KEY", raising=False)
+    assert claude_llm.available() is False
+    monkeypatch.setenv("AI_GATEWAY_API_KEY", "gw-key")
+    c = claude_llm._client()
+    assert str(c.base_url).startswith("https://ai-gateway.vercel.sh") and claude_llm._model().startswith("anthropic/")

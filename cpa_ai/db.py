@@ -231,8 +231,16 @@ def normalize_url(url: str) -> str:
     return url
 
 
+def configured_database_url() -> str | None:
+    """CPA_AI_DATABASE_URL, ואם אין — המשתנים שחיבור Postgres מ-Vercel Marketplace (Neon) מגדיר לבד."""
+    for key in ("CPA_AI_DATABASE_URL", "DATABASE_URL", "POSTGRES_URL"):
+        if os.getenv(key):
+            return os.getenv(key)
+    return None
+
+
 def make_sessionmaker(url: str | None = None):
-    url = normalize_url(url or os.getenv("CPA_AI_DATABASE_URL", "sqlite:///./cpa_ai.db"))
+    url = normalize_url(url or configured_database_url() or "sqlite:///./cpa_ai.db")
     kwargs: dict = {}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}

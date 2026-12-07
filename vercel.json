@@ -1,4 +1,20 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index?__p=$1" }],
-  "functions": { "api/index.py": { "includeFiles": "cpa_ai/**", "maxDuration": 60 } }
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index?__p=$1"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "cpa_ai/**",
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/v1/cron/daily",
+      "schedule": "0 6 * * *"
+    }
+  ]
 }

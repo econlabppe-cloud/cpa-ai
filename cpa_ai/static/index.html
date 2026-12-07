@@ -1,779 +1,768 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070a15" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00a862">
+<title>קבלה</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%234f46e5%27/%3E%3Cpath d=%27M9 17l5 5 9-11%27 stroke=%27white%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<title>CPA-AI — הנהלת חשבונות בלי כאב ראש</title>
+<link rel="icon" href="/favicon.ico" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap">
 <style>
-/* ───── מערכת עיצוב: טוקנים ───── */
-:root{
-  --bg:#f5f6fb;--card:#ffffff;--card2:#fafbff;--ink:#0a0f24;--ink2:#2b3556;--mut:#667091;
-  --line:rgba(16,24,64,.09);--line2:rgba(16,24,64,.16);
-  --pri:#4f46e5;--pri2:#7c3aed;--pri-ink:#fff;--pri-soft:rgba(79,70,229,.09);--info-bg:rgba(79,70,229,.09);
-  --ok:#08794e;--ok-bg:#e2f6ec;--warn:#9a5600;--warn-bg:#fff1d4;--err:#c0352b;--err-bg:#ffe7e3;
-  --r:20px;--r-sm:12px;--r-pill:999px;
-  --shadow:0 1px 2px rgba(16,24,64,.04),0 8px 24px -8px rgba(16,24,64,.10);
-  --shadow-lg:0 2px 4px rgba(16,24,64,.05),0 24px 48px -16px rgba(16,24,64,.22);
-  --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
-  --glass:rgba(255,255,255,.72);--mesh:radial-gradient(900px 480px at 85% -10%,rgba(124,58,237,.10),transparent 60%),radial-gradient(700px 420px at -5% 0%,rgba(79,70,229,.09),transparent 55%);
-  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI","SF Pro Text","Heebo","Arial Hebrew",Arial,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1)}
-@media(prefers-color-scheme:dark){:root{
-  --bg:#070a15;--card:#0f1426;--card2:#131a31;--ink:#eef1fc;--ink2:#c3cae4;--mut:#8b95b8;
-  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
-  --pri:#8b8dff;--pri2:#a78bfa;--pri-ink:#0b0d20;--pri-soft:rgba(139,141,255,.14);--info-bg:rgba(139,141,255,.14);
-  --ok:#53d6a0;--ok-bg:rgba(83,214,160,.12);--warn:#f3be63;--warn-bg:rgba(243,190,99,.12);--err:#ff8d83;--err-bg:rgba(255,141,131,.12);
-  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -12px rgba(0,0,0,.7);--shadow-lg:0 30px 60px -20px rgba(0,0,0,.8);
-  --glass:rgba(15,20,38,.72);--mesh:radial-gradient(900px 480px at 85% -10%,rgba(124,58,237,.22),transparent 60%),radial-gradient(700px 420px at -5% 0%,rgba(79,70,229,.18),transparent 55%)}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font);background:var(--bg) var(--mesh) no-repeat fixed;color:var(--ink);line-height:1.55;font-size:15px;
-  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-::selection{background:var(--pri-soft)}
-:focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:10px}
-.ico{width:1.2em;height:1.2em;vertical-align:-.22em;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ico.fill{fill:currentColor;stroke:none}
-
-/* ───── כותרת עליונה ───── */
-header{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--line);padding:10px 16px}
-.hd{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px;color:var(--ink);text-decoration:none}
-.brand svg{width:32px;height:32px;filter:drop-shadow(0 4px 10px rgba(79,70,229,.35))}
-.brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hd select{flex:1;min-width:0;max-width:300px;margin:0;min-height:40px;padding:6px 14px;border-radius:var(--r-pill);font-weight:600;background-color:var(--card)}
-#btn-settings{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;margin-inline-start:auto}
-.hd select+#btn-settings{margin-inline-start:0}
-.wrap{max-width:1040px;margin:0 auto;padding:22px 16px}
-main section{animation:rise .35s var(--ease)}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-/* ───── טיפוגרפיה ───── */
-h2{font-size:30px;line-height:1.15;letter-spacing:-.6px;font-weight:800;margin:6px 0 16px}
-h3{font-size:17px;letter-spacing:-.2px;font-weight:700;margin:0 0 10px}
-h4{font-size:14px;margin:16px 0 6px;color:var(--ink2)}
-.muted{color:var(--mut);font-size:13px}
-p{margin:.4em 0}
-code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em}
-
-/* ───── כרטיסים ───── */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px;box-shadow:var(--shadow);transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
-details.card{padding:0}
-details.card>summary{padding:18px 20px;font-size:16px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px;min-height:56px}
-details.card>summary::-webkit-details-marker{display:none}
-details.card>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .25s var(--ease)}
-details.card[open]>summary::after{transform:rotate(-135deg)}
-details.card>summary b{font-weight:700;display:flex;align-items:center;gap:10px}
-details.card>summary b .ico{color:var(--pri);width:1.35em;height:1.35em}
-details.card>*:not(summary){margin-inline:20px}details.card>*:last-child{margin-bottom:20px}
-.hero{position:relative;overflow:hidden;border:0;color:#fff;background:var(--grad);box-shadow:0 20px 40px -16px rgba(79,70,229,.55)}
-.hero::after{content:"";position:absolute;inset:-40% -20% auto auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);pointer-events:none}
-.hero h3,.hero p,.hero b{color:#fff}.hero .muted{color:rgba(255,255,255,.78)}
-.hero .pill{background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px)}
-
-/* ───── טפסים וכפתורים ───── */
-label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.1px}
-input,select,textarea{width:100%;padding:11px 14px;min-height:46px;border:1px solid var(--line2);border-radius:var(--r-sm);font:inherit;margin-top:6px;background:var(--card2);color:var(--ink);transition:border-color .15s,box-shadow .15s}
-input:hover,select:hover,textarea:hover{border-color:var(--mut)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft)}
-textarea{min-height:130px;resize:vertical}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-inline-end:14px;padding-inline-start:36px}
-button{font:inherit;cursor:pointer;min-height:44px;border-radius:var(--r-sm);padding:8px 18px;border:1px solid transparent;font-weight:600;transition:transform .15s var(--ease),box-shadow .2s,background .2s,border-color .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button:active:not(:disabled){transform:scale(.975)}
-button.act{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.7),inset 0 1px 0 rgba(255,255,255,.25)}
-button.act:hover:not(:disabled){box-shadow:0 12px 26px -8px rgba(79,70,229,.8),inset 0 1px 0 rgba(255,255,255,.3);transform:translateY(-1px)}
-button.sec{background:var(--pri-soft);color:var(--pri);border-color:transparent}
-button.sec:hover{background:var(--pri-soft);border-color:var(--pri)}
-button.ghost{background:transparent;color:var(--ink2);border-color:var(--line2)}
-button.ghost:hover{background:var(--card2);border-color:var(--mut)}
-button.sm{min-height:36px;padding:4px 14px;font-size:13.5px;border-radius:10px}
-button:disabled{opacity:.5;cursor:default}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:150px}.row>button{flex:0 0 auto}
-
-/* ───── תגיות ───── */
-.pill{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--pri-soft);color:var(--pri);letter-spacing:.1px}
-.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.err{background:var(--err-bg);color:var(--err)}
-.pill .ico{width:1em;height:1em}
-
-/* ───── בית: ברכה, משימות, KPI ───── */
-.hello{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.hello h2{margin:0 0 4px}
-.clear{display:flex;align-items:center;gap:10px;background:var(--ok-bg);color:var(--ok);border-radius:var(--r);padding:18px 20px;font-weight:700;font-size:16px;margin-bottom:14px}
-.clear .ico{width:1.5em;height:1.5em}
-.task{position:relative;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 18px;padding-inline-start:44px;margin-bottom:10px;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.task:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
-.task::before{content:"";position:absolute;inset-inline-start:18px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 5px var(--pri-soft)}
-.task.p1::before{background:var(--err);box-shadow:0 0 0 5px var(--err-bg)}
-.task.p2::before{background:#e8920c;box-shadow:0 0 0 5px var(--warn-bg)}
-.task.p4::before{background:var(--mut);box-shadow:0 0 0 5px var(--line)}
-.task b{display:block;font-size:15.5px;letter-spacing:-.1px}.task .muted{display:block;margin-top:2px}
-.task>div:first-child{flex:1;min-width:200px}.task .t-act{display:flex;gap:8px;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:14px}
-@media(min-width:640px){.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}}
-.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px;text-align:start;box-shadow:var(--shadow)}
-.kpi b{display:block;font-size:clamp(20px,5.4vw,28px);line-height:1.1;font-weight:800;letter-spacing:-.8px}
-@media(min-width:640px){.kpi{padding:18px 16px}}
-.kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:6px}
-.kpi small{display:block;font-size:11.5px;margin-top:4px;color:var(--mut)}
-.drop{display:block;border:1.5px dashed var(--line2);border-radius:var(--r);padding:34px 18px;text-align:center;cursor:pointer;background:var(--card);margin-bottom:14px;transition:.25s var(--ease)}
-.drop.over,.drop:hover{border-color:var(--pri);background:var(--pri-soft);transform:translateY(-2px)}
-.drop big{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:var(--grad);color:#fff;box-shadow:0 14px 28px -10px rgba(79,70,229,.6)}
-.drop big .ico{width:30px;height:30px;stroke-width:1.9}
-.drop strong{display:block;font-size:17px;margin:4px 0;letter-spacing:-.2px}
-
-/* ───── צ'יפים, מסמכים, פניות ───── */
-.chips{display:inline-flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-pill);box-shadow:var(--shadow)}
-.chip{background:transparent;border:0;color:var(--ink2);min-height:36px;padding:4px 16px;border-radius:var(--r-pill);font-size:14px}
-.chip:hover{background:var(--pri-soft)}
-.chip[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(79,70,229,.7)}
-.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.doc:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
-.d-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.d-top b{font-size:16px;letter-spacing:-.2px}
-.amt{font-weight:800;font-size:20px;letter-spacing:-.5px;white-space:nowrap}
-.d-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;font-size:13px;color:var(--mut)}
-.f{font-size:13px;margin:4px 0;display:flex;gap:7px;align-items:flex-start;line-height:1.45}
-.f .ico{margin-top:2px;width:1.1em;height:1.1em}
-.f.error{color:var(--err)}.f.warning{color:var(--warn)}.f.info{color:var(--mut)}
-.d-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-details{margin:8px 0}summary{cursor:pointer;color:var(--pri);font-size:14px;font-weight:600;min-height:32px}
+/* קבלה — מערכת עיצוב: לבן, דיו, ירוק אות לאוטומטי/מוכן, ענבר לבדיקה, אדום לחסום. Heebo בכל הממשק. */
+:root{color-scheme:light;--bg:#ffffff;--panel:#f5f6f5;--panel2:#eef0ee;--line:#e3e6e4;--ink:#0b0b10;--mute:#5b6470;--acc:#00a862;--acc2:#008f53;--accbg:#e5f6ee;--warn:#a85a00;--warnbg:#fff3e2;--bad:#c8261c;--badbg:#fdecea;--paper:#fffefa;--shadow:0 1px 2px rgb(0 0 0/.06),0 8px 24px rgb(0 0 0/.06)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1013;--panel:#15181c;--panel2:#1b1f24;--line:#272c32;--ink:#eef0f2;--mute:#9aa3ad;--acc:#2fd08a;--acc2:#4fe0a0;--accbg:#0f2a1f;--warn:#f3a64a;--warnbg:#2b2010;--bad:#ff7a70;--badbg:#2d1514;--paper:#1b1e22;--shadow:0 1px 2px rgb(0 0 0/.4)}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Heebo,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+a{color:var(--acc2)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mute{color:var(--mute)}.small{font-size:13px}.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* מעטפת */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);height:100%}
+.side{background:var(--panel);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;gap:2px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font-weight:700;font-size:20px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;flex:none}
+.nav{display:flex;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:start;min-height:40px;color:var(--mute);font-weight:500;text-decoration:none;width:100%}
+.nav svg{width:18px;height:18px;flex:none}
+.nav:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.nav.on{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.nav b{margin-inline-start:auto;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn);border-radius:99px;padding:0 8px}
+.navsec{font-size:12px;color:var(--mute);padding:14px 10px 4px}
+.who{margin-top:auto;padding:12px 10px 4px;border-top:1px solid var(--line);font-size:13px}
+.main{display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;gap:12px;padding:10px 28px;border-bottom:1px solid var(--line);min-height:56px;flex-wrap:wrap}
+.crumbs{font-weight:600}
+.top .grow{flex:1}
+#view{flex:1;overflow:auto;padding:28px}
+.wrap{max-width:1280px;margin:0 auto}
+.banner{background:var(--warnbg);color:var(--warn);padding:8px 28px;font-size:14px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:8px;border-inline-end:0;border-bottom:1px solid var(--line);gap:4px}.brand{padding:4px 6px}.side .brand span,.who,.navsec{display:none}.nav{flex:none;width:auto}#view{padding:16px}.top{padding:8px 16px}}
+/* רכיבים */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500;min-height:38px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc2)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:transparent;background:none}.btn.ghost:hover{background:var(--panel)}
+.btn.bad{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13.5px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;padding:1px 9px;border-radius:99px;white-space:nowrap;background:var(--panel);color:var(--mute)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--accbg);color:var(--acc)}.p-rev{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-ink{background:var(--ink);color:var(--bg)}
+.hd{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hd .t{flex:1;min-width:240px}
+.hd h1{font-size:clamp(24px,3vw,32px);font-weight:700}
+.hd p{margin:6px 0 0;color:var(--mute)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:16px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.kpi{background:var(--bg);padding:14px 16px}.kpi small{display:block;color:var(--mute);font-size:13px}.kpi strong{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th{font-size:12.5px;font-weight:500;color:var(--mute);text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.n,td.n{text-align:left}
+tr.click{cursor:pointer}tr.click:hover td{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.scroll{overflow-x:auto}
+.f label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.f input,.f select,.f textarea,input.in,select.in,textarea.in{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:42px}
+.f textarea,textarea.in{min-height:90px;resize:vertical}
+.f.low input{border-color:var(--warn);background:var(--warnbg)}
+.form{display:grid;gap:12px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fg .wide{grid-column:1/-1}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}.check input{width:18px;height:18px;margin-top:2px;flex:none}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--mute);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.empty{display:grid;place-items:center;text-align:center;padding:48px 20px;color:var(--mute)}
+.empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px}
+.flag{display:flex;gap:8px;font-size:13.5px;padding:8px 10px;border-radius:8px;margin-bottom:6px}
+.flag.error{background:var(--badbg);color:var(--bad)}.flag.warning{background:var(--warnbg);color:var(--warn)}.flag.info{background:var(--panel);color:var(--mute)}
+.list .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list .row:last-child{border-bottom:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;gap:14px;align-items:center;transition:transform .25s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast button{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.35);display:grid;place-items:center;z-index:40;padding:16px}
+.modal .box{background:var(--bg);border-radius:14px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:var(--shadow)}
+.modal h2{font-size:20px;margin-bottom:14px}
+.copy{display:flex;gap:8px}.copy input{flex:1;direction:ltr;font-size:13px}
+.loading{display:grid;place-items:center;padding:60px;color:var(--mute)}
+.spin{width:20px;height:20px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute);cursor:pointer}
+.drop.over{border-color:var(--acc);background:var(--accbg)}
+.drop input{display:none}
+</style>
+<style>
+/* לוח המשרד */
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.stage{background:var(--panel);border-radius:12px;padding:14px;min-height:150px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.stage header{display:flex;justify-content:space-between;align-items:baseline}
+.stage header b{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.chip:hover{border-color:var(--acc)}
+.prog{display:flex;align-items:center;gap:8px}.prog span{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:50px}.prog i{display:block;height:100%;background:var(--acc)}
+@media(max-width:700px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.hide-s{display:none}}
+/* תור */
+.q{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:640px;background:var(--bg)}
+.ql{border-inline-end:1px solid var(--line);overflow:auto;max-height:calc(100vh - 210px)}
+.ql h4{font-size:13px;color:var(--mute);font-weight:500;padding:12px 14px 6px;margin:0;position:sticky;top:0;background:var(--bg)}
+.qi{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 14px;cursor:pointer}
+.qi.on{background:var(--accbg)}
+.qi .r1{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.qi .r2{font-size:13px;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
+.qi .r2 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prev{background:var(--panel);display:flex;flex-direction:column;align-items:center;padding:20px 16px;overflow:auto;max-height:calc(100vh - 210px);gap:12px}
+.prev img{max-width:100%;border-radius:4px;box-shadow:var(--shadow);background:#fff}
+.prev iframe{width:100%;height:calc(100vh - 280px);min-height:480px;border:0;border-radius:4px;background:#fff}
+.paper{background:var(--paper);width:min(380px,100%);border-radius:4px;box-shadow:var(--shadow);padding:22px 22px 26px;font-size:13.5px;position:relative}
+.paper .co{font-size:18px;font-weight:700}.paper .meta{color:var(--mute);font-size:12.5px;margin-bottom:14px}
+.paper .doct{font-weight:600;border-block:1px dashed var(--line);padding:6px 0;margin-bottom:10px;display:flex;justify-content:space-between}
+.paper .ln{display:flex;justify-content:space-between;padding:3px 0;gap:10px}
+.paper .tot{border-top:2px solid var(--ink);margin-top:8px;padding-top:6px;font-weight:700;font-size:15px}
+.stamp{position:absolute;top:16px;left:16px;transform:rotate(-8deg);border:2px solid var(--bad);color:var(--bad);font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px}
+.qp{padding:16px;overflow:auto;max-height:calc(100vh - 210px);display:flex;flex-direction:column;gap:14px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.calc div{display:flex;justify-content:space-between;padding:3px 0;gap:10px}.calc small{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:1180px){.q{grid-template-columns:260px minmax(0,1fr)}.qp{grid-column:1/-1;border-top:1px solid var(--line);max-height:none}.prev{max-height:none}}
+@media(max-width:720px){.q{grid-template-columns:1fr}.ql{max-height:260px;border-inline-end:0;border-bottom:1px solid var(--line)}}
+/* דוח */
+.vat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.vline{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vline .l{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.vline .l:last-child{border-bottom:0}
+.due{background:var(--ink);color:var(--bg);border-radius:12px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px}
+.due strong{font-size:clamp(26px,4vw,36px);font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.vat{grid-template-columns:1fr}}
+/* שיחה */
 .msgs{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.bubble{max-width:82%;padding:11px 15px;border-radius:20px;background:var(--card2);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;border-end-end-radius:6px}
-.bubble.me{align-self:flex-start;background:var(--grad);color:#fff;border:0;border-end-end-radius:20px;border-end-start-radius:6px}
-.bubble.me small{color:rgba(255,255,255,.75)}
-.bubble.other{align-self:flex-end}
-.bubble.system{align-self:center;background:transparent;border:0;color:var(--mut);font-size:.88em}
-.bubble small{display:block;color:var(--mut);margin-top:5px;font-size:.78em}
-table.opt{width:100%;border-collapse:collapse}
-table.opt th{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;text-align:start;padding:8px 6px;border-bottom:1px solid var(--line2)}
-table.opt td{text-align:start;padding:10px 6px;border-bottom:1px solid var(--line)}
-table.opt tr:last-child td{border-bottom:0}
-pre{background:#0b1020;color:#e2e8f0;padding:14px;border-radius:var(--r-sm);overflow:auto;font-size:12px;direction:ltr;text-align:left}
-.banner{background:var(--warn-bg);color:var(--warn);border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;margin-bottom:14px;line-height:1.5}
-.demo-bar{position:sticky;top:0;z-index:40;text-align:center;font-size:13px;padding:8px 14px;color:#fff;background:linear-gradient(90deg,#4f46e5,#7c3aed,#c026d3);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.demo-bar b{letter-spacing:.3px}
-.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;overflow:auto;padding:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);direction:ltr;text-align:left;font-size:13px;white-space:nowrap}
-.overview{border:0;background:var(--card);position:relative}
-.overview::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;border-radius:var(--r) 0 0 var(--r);background:var(--grad)}
-.ov-urgent{margin:8px 0 12px;padding-inline-start:20px;font-size:14px}.ov-list{display:grid;gap:8px}
-.ov-row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);text-align:start;min-height:52px;border-radius:var(--r-sm);padding:10px 14px}
-.ov-row:hover{border-color:var(--pri);background:var(--pri-soft)}
-.ov-name{font-weight:600}
-
-/* ───── ניווט: שורת טאבים צפה בנייד, סרגל צד בדסקטופ ───── */
-nav{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:35;background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--line);border-radius:26px;display:flex;padding:6px;box-shadow:var(--shadow-lg);max-width:560px;margin-inline:auto}
-nav button{flex:1;border:0;background:transparent;color:var(--mut);border-radius:20px;min-height:54px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;font-size:11px;font-weight:600;position:relative;padding:6px 2px}
-nav button .ic{display:grid;place-items:center;line-height:1}
-nav button .ic .ico{width:22px;height:22px}
-nav button:hover{color:var(--ink)}
-nav button[aria-current=page]{color:var(--pri);background:var(--pri-soft)}
-nav button[aria-current=page] .ic .ico{stroke-width:2.1}
-nav .dot{position:absolute;top:2px;inset-inline-start:calc(50% + 9px);background:var(--err);color:#fff;border-radius:99px;font-size:10.5px;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px;box-shadow:0 0 0 2px var(--card)}
-@media(min-width:1024px){
-  body{padding-bottom:32px}
-  header{padding:12px 24px}.hd{max-width:none}
-  nav{inset-block:84px 24px;inset-inline:auto;inset-inline-start:20px;width:216px;max-width:none;margin:0;flex-direction:column;gap:2px;border-radius:var(--r);padding:10px;bottom:auto;height:fit-content;backdrop-filter:blur(22px)}
-  nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;font-size:14.5px;padding:8px 14px;border-radius:12px}
-  nav button .ic .ico{width:20px;height:20px}
-  nav .dot{position:static;margin-inline-start:auto;box-shadow:none}
-  .wrap{max-width:none;padding:28px 32px 32px;padding-inline-start:260px}
-  main section{max-width:980px;margin-inline:auto}
-}
-
-/* ───── דיאלוג והודעות ───── */
-dialog{border:1px solid var(--line);border-radius:28px;padding:0;width:min(580px,94vw);box-shadow:var(--shadow-lg);background:var(--card);color:var(--ink);animation:pop .3s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-dialog::backdrop{background:rgba(6,9,22,.55);backdrop-filter:blur(6px)}
-.dlg-hd{padding:20px 24px 8px;font-weight:800;font-size:19px;letter-spacing:-.3px}
-.dlg-bd{padding:8px 24px 14px;display:grid;gap:14px;max-height:62vh;overflow:auto}
-.dlg-err{color:var(--err);font-size:13px;padding:0 24px;min-height:1.4em}
-.dlg-ft{padding:14px 24px 22px;display:flex;gap:10px}
-#msg{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));inset-inline:16px;width:fit-content;max-width:min(560px,calc(100% - 32px));margin:auto;padding:13px 20px;border-radius:var(--r-pill);display:none;z-index:50;font-weight:600;font-size:14px;box-shadow:var(--shadow-lg);backdrop-filter:blur(16px);animation:pop .3s var(--ease)}
-@media(min-width:1024px){#msg{bottom:28px}}
-.hide{display:none!important}
-.skeleton{height:76px;border-radius:var(--r);background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%);background-size:300% 100%;animation:sk 1.4s infinite;margin-bottom:12px;border:1px solid var(--line)}
-@keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{header,nav,#msg{display:none}.card,.doc{box-shadow:none;break-inside:avoid}}
+.msg{max-width:80%;padding:10px 12px;border-radius:12px;background:var(--panel);white-space:pre-wrap}
+.msg.me{align-self:flex-start;background:var(--accbg)}
+.msg.sys{align-self:center;background:none;color:var(--mute);font-size:13px}
+.msg small{display:block;color:var(--mute);font-size:12px;margin-bottom:2px}
+</style>
+<style>
+/* כניסה */
+.auth{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth .l{padding:48px clamp(20px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:560px;width:100%;justify-self:center}
+.auth .r{background:var(--ink);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;position:relative;overflow:hidden}
+.auth .r h2{font-size:clamp(26px,3vw,38px);max-width:460px}
+.auth .r p{color:#b9c0c8;max-width:440px;margin:0}
+.auth .r .art{position:absolute;inset:40px 40px auto auto;width:min(380px,70%)}
+.auth h1{font-size:30px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth .r{display:none}}
+/* אפליקציית לקוח */
+.capp{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--panel)}
+.chead{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 6px}
+.cbody{flex:1;padding:6px 16px 140px;display:flex;flex-direction:column;gap:14px}
+.hello{font-size:26px;font-weight:700}
+.ccard{background:var(--bg);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.req{display:flex;flex-direction:column;gap:10px}
+.req .amt{display:flex;justify-content:space-between;font-weight:600;gap:10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts button,.opts label{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 4px;font-size:13.5px;font-weight:500;cursor:pointer;text-align:center;min-height:44px;display:grid;place-items:center}
+.opts label{background:var(--acc);border-color:var(--acc);color:#fff}
+.opts input{display:none}
+.mini{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
+.mini:last-child{border-bottom:0}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.cnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);text-decoration:none;padding:6px 0;min-height:48px}
+.cnav a.on{color:var(--ink);font-weight:600}
+.cnav svg{width:22px;height:22px}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(488px,calc(100% - 32px));z-index:6}
+.fab label{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:14px;padding:15px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.fab input{display:none}
 </style>
 </head>
 <body>
-<header><div class="hd">
-  <a class="brand" href="/" aria-label="CPA-AI"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M9 17.5l4.5 4.5L23 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2" fill="#fff" opacity=".85"/></svg><span>CPA<em>·AI</em></span></a>
-  <select id="biz" aria-label="בחירת עסק"></select>
-  <button class="ghost sm" id="btn-settings" aria-label="הגדרות משתמש">⚙️</button>
-</div></header>
-
-<nav id="nav" aria-label="ניווט ראשי"></nav>
-<main class="wrap">
-  <section id="v-home"></section>
-  <section id="v-docs" class="hide"></section>
-  <section id="v-bank" class="hide"></section>
-  <section id="v-reports" class="hide"></section>
-  <section id="v-threads" class="hide"></section>
-  <section id="v-more" class="hide"></section>
-</main>
-
-<dialog id="dlg" aria-labelledby="dlg-title"><form method="dialog" id="dlg-form">
-  <div class="dlg-hd" id="dlg-title"></div>
-  <div class="dlg-bd" id="dlg-body"></div>
-  <div class="dlg-err" id="dlg-err" role="alert"></div>
-  <div class="dlg-ft"><button class="act" id="dlg-ok" type="submit">שמירה</button><button class="ghost" type="button" id="dlg-cancel">ביטול</button></div>
-</form></dialog>
-<div id="msg" role="status" aria-live="polite"></div>
-
+<div id="root"><div class="loading"><span class="spin"></span></div></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo" class="hidden">ביטול</button></div>
 <script>
-"use strict";
-/* ───────── כלים ───────── */
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=n=>n==null?"—":"₪"+Math.round(Number(n)).toLocaleString("he-IL");
-const money2=n=>n==null?"—":Number(n).toLocaleString("he-IL",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₪";
-const dstr=iso=>iso?iso.split("-").reverse().join("/"):"—";
-function store(k,v){try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
-const S={biz:null,list:[],view:"home",filter:"pending_review",home:null,me:{is_admin:true,can_sign:true,role:"admin"}};
-const CATS={office_supplies:"ציוד משרדי",software:"תוכנה",inventory:"מלאי",professional_services:"שירותים מקצועיים",vehicle:"רכב",refreshments:"כיבוד",hospitality:"אירוח",equipment:"ציוד / רכוש קבוע",rent:"שכירות ודמי ניהול",telecom:"תקשורת וטלפון",utilities:"חשמל, מים וארנונה",insurance:"ביטוח עסקי",advertising:"פרסום",bank_fees:"עמלות בנק וסליקה",training:"הדרכה והשתלמות",shipping:"משלוחים ודואר",maintenance:"אחזקה ותיקונים",gifts:"מתנות ללקוחות",travel:"נסיעות ולינה"};
-const SRC={manual:["✍️","הוזן ידנית"],api:["✍️","הוזן ידנית"],upload:["📤","הועלה"],email:["📧","הגיע במייל"],whatsapp:["💬","הגיע בוואטסאפ"]};
-const STATUS={confirmed:["ok","מאושר"],pending_review:["warn","מחכה לבדיקה"],rejected:["err","נדחה"],prepared:["warn","מוכן לאישור"],approved:["ok","אושר"],superseded:["err","מיושן"]};
-
-function toast(text,ok){const m=$("msg");m.textContent=text;m.style.display="block";m.style.background=ok?"var(--ok-bg)":"var(--err-bg)";m.style.color=ok?"var(--ok)":"var(--err)";clearTimeout(m._t);m._t=setTimeout(()=>m.style.display="none",5200)}
-async function api(path,opt={}){
-  const h={"X-API-Key":store("cpa_key")||"","X-Actor":encodeURIComponent(store("cpa_actor")||"משתמש")};
-  if(opt.json){h["Content-Type"]="application/json";opt.body=JSON.stringify(opt.json)}
-  const r=await fetch(path,{...opt,headers:{...h,...(opt.headers||{})}});
-  if(opt.raw){if(!r.ok)throw new Error((await r.json().catch(()=>({detail:r.statusText}))).detail);return r}
-  const d=r.status===204?null:await r.json().catch(()=>null);
-  if(!r.ok){const det=d&&d.detail;throw new Error(r.status===401?"חסר מפתח API — פתחו את ההגדרות (⚙️)":typeof det==="string"?det:JSON.stringify(det||r.statusText))}
-  return d;
-}
-function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
-function skeleton(n=3){return Array.from({length:n},()=>'<div class="skeleton"></div>').join("")}
-const bid=()=>S.biz&&S.biz.id;
-
-/* ───────── חלון טופס אחד לכל הפעולות ───────── */
-function openForm(title,fields,onSubmit,okLabel="שמירה"){
-  const dlg=$("dlg"),form=$("dlg-form"),body=$("dlg-body");
-  $("dlg-title").textContent=title;$("dlg-ok").textContent=okLabel;$("dlg-err").textContent="";
-  body.innerHTML=fields.map(f=>{const id="f-"+f.name;
-    if(f.type==="checkbox")return `<label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="${id}" style="width:auto;min-height:0;margin-top:4px" ${f.value?"checked":""}> <span>${esc(f.label)}</span></label>`;
-    if(f.type==="select")return `<label>${esc(f.label)}<select id="${id}">${f.options.map(([v,l])=>`<option value="${esc(v)}" ${v===f.value?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
-    if(f.type==="note")return `<p class="muted">${esc(f.label)}</p>`;
-    return `<label>${esc(f.label)}<input id="${id}" type="${f.type||"text"}" value="${esc(f.value??"")}" ${f.required?"required":""} ${f.step?`step="${f.step}"`:""} ${f.type==="password"?'autocomplete="off"':""}></label>`}).join("");
-  $("dlg-cancel").onclick=()=>dlg.close();
-  form.onsubmit=async e=>{e.preventDefault();const out={};
-    for(const f of fields){if(f.type==="note")continue;const el=$("f-"+f.name);out[f.name]=f.type==="checkbox"?el.checked:f.type==="number"?(el.value===""?null:+el.value):el.value.trim()}
-    const btn=$("dlg-ok");btn.disabled=true;
-    try{await onSubmit(out);dlg.close()}catch(err){$("dlg-err").textContent=err.message}finally{btn.disabled=false}};
-  dlg.showModal();const first=body.querySelector("input:not([type=checkbox]),select");if(first)first.focus();
-}
-
-/* ───────── ניווט ───────── */
-const NAV=[["home","🏠","בית"],["docs","🧾","מסמכים"],["threads","💬","פניות"],["bank","🏦","בנק"],["reports","📑","דוחות"],["more","⋯","עוד"]];
-const mySide=()=>S.me.role==="client"?"client":"accountant";
-function drawNav(){$("nav").innerHTML=NAV.map(([k,ic,l])=>{const th=S.home&&S.home.threads?S.home.threads["waiting_on_"+mySide()]:0;
-    const n=k==="docs"&&S.home?S.home.counts.pending:k==="threads"?th:0;
-    const dot=n?`<span class="dot" aria-label="${n} ממתינים">${n}</span>`:"";
-  return `<button data-v="${k}" ${S.view===k?'aria-current="page"':""}><span class="ic" aria-hidden="true">${ic}</span>${l}${dot}</button>`}).join("");
-  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v))}
-function go(view,anchor){S.view=view;if(anchor==="m-advisor")S.openAdvisor=true;for(const [k] of NAV)$("v-"+k).classList.toggle("hide",k!==view);drawNav();render(view).then(()=>{if(anchor){const el=$(anchor);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"center"})}}else window.scrollTo(0,0)})}
-async function render(view){try{await({home:renderHome,docs:renderDocs,threads:renderThreads,bank:renderBank,reports:renderReports,more:renderMore})[view]()}catch(e){$("v-"+view).innerHTML=`<div class="card"><b>משהו השתבש</b><p class="muted">${esc(e.message)}</p></div>`}}
-
-/* ───────── עסקים ───────── */
-async function loadBiz(){
-  try{S.me=await api("/api/v1/me")}catch(e){S.me={is_admin:false,can_sign:false,role:"client"}}
-  try{S.list=await api("/api/v1/businesses")}catch(e){S.list=[];toast(e.message)}
-  const want=+store("cpa_biz")||0;S.biz=S.list.find(b=>b.id===want)||S.list[0]||null;
-  $("biz").innerHTML=S.list.map(b=>`<option value="${b.id}" ${S.biz&&S.biz.id===b.id?"selected":""}>${esc(b.name)}</option>`).join("")+(S.me.is_admin?'<option value="new">+ עסק חדש</option>':"");
-  $("biz").classList.toggle("hide",!S.list.length);
-}
-$("biz").onchange=e=>{if(e.target.value==="new"){S.biz=null;go("home");return}store("cpa_biz",e.target.value);loadBiz().then(()=>go(S.view))};
-function onboarding(){return `<div class="card"><h2>ברוכים הבאים 👋</h2><p class="muted">שלוש שאלות והמערכת מתחילה לעבוד: אתם שולחים חשבוניות (במייל, בוואטסאפ או בגרירה), היא מסדרת ומכינה את הדוחות, ורואה החשבון רק מאשר.</p>
- <div class="row"><label>שם העסק<input id="b-name" autocomplete="organization"></label><label>מספר עוסק מורשה<input id="b-vat" inputmode="numeric" autocomplete="off"></label><label>השם שלכם<input id="b-owner" autocomplete="name"></label></div>
- <div class="row" style="margin-top:10px"><label>תדירות דיווח מע"מ<select id="b-freq"><option value="bimonthly">אחת לחודשיים</option><option value="monthly">כל חודש</option></select></label><label>שיעור מקדמות (%) — אם יש<input id="b-adv" type="number" step="0.1" value="0"></label></div>
- <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);margin:12px 0"><input id="b-consent" type="checkbox" style="width:auto;min-height:0;margin-top:5px"><span>מסכים/ה שתמונות וקבצים יועברו לשירות AI חיצוני לצורך קריאתם (לא חובה — בלי זה הקריאה נעשית מקומית)</span></label>
- <button class="act" id="b-create">התחלה</button></div>`}
-async function createBiz(){const v=k=>$(k).value.trim();
-  try{const b=await api("/api/v1/businesses",{method:"POST",json:{name:v("b-name"),vat_id:v("b-vat"),owner_name:v("b-owner"),vat_frequency:$("b-freq").value,advance_rate_percent:+$("b-adv").value||0,llm_consent:$("b-consent").checked}});
-    store("cpa_biz",b.id);await loadBiz();toast("מעולה, העסק נוצר",true);go("home")}catch(e){toast(e.message)}}
-
-/* ───────── בית ───────── */
-function overviewHtml(d){
-  const rows=d.businesses.map(b=>`<button class="ov-row" data-pick="${b.id}"><span class="ov-name">${esc(b.name)}</span><span class="pill ${b.all_clear?"ok":b.pending?"warn":""}">${b.all_clear?"הכל בסדר":b.pending?`${b.pending} לבדיקה`:"דורש תשומת לב"}</span></button>`).join("");
-  const top=d.tasks.filter(t=>t.priority<=2).slice(0,5).map(t=>`<li><b>${esc(t.business_name)}:</b> ${esc(t.title)}</li>`).join("");
-  return `<div class="card overview" aria-label="סקירת לקוחות"><h3>כל הלקוחות (${d.summary.businesses})</h3>
-   <p class="muted">${d.summary.urgent_tasks?`${d.summary.urgent_tasks} דברים דחופים`:"אין דברים דחופים"} · ${d.summary.pending_documents} מסמכים מחכים לבדיקה</p>
-   ${top?`<ul class="ov-urgent">${top}</ul>`:""}<div class="ov-list">${rows}</div></div>`}
-async function renderHome(){
-  const el=$("v-home");
-  if(!S.biz){el.innerHTML=onboarding();$("b-create").onclick=createBiz;return}
-  el.innerHTML=skeleton(4);
-  let overview="";
-  if(S.list.length>1){try{overview=overviewHtml(await api("/api/v1/dashboard"))}catch(e){overview=""}}
-  const [h,conn]=await Promise.all([api(`/api/v1/businesses/${bid()}/home`),api(`/api/v1/businesses/${bid()}/connections`)]);
-  S.home=h;drawNav();
-  const bulk=h.counts.bulk_ready;
-  const tasks=h.tasks.map(t=>{const cta=`<button class="${t.priority<=2?"act":"sec"} sm" data-go="${esc(t.cta.view)}" data-anchor="${esc(t.cta.anchor||'')}">${esc(t.cta.label)}</button>`;
-    const bulkBtn=t.id==="review"&&bulk?`<button class="act sm" data-bulk="1">✓ אשרו ${bulk} בלחיצה</button>`:"";
-    return `<div class="task p${t.priority}"><div><b>${esc(t.title)}</b><span class="muted">${esc(t.detail)}</span></div><div class="t-act">${bulkBtn}${cta}</div></div>`}).join("");
-  const prev=h.deadlines[0],d=h.deadlines.find(x=>x.status!=="submitted")||h.deadlines[h.deadlines.length-1];const when=d.days_left<0?`באיחור של ${-d.days_left} ימים`:d.days_left===0?"היום":`עוד ${d.days_left} ימים`;
-  const dl=d.period_open?"התקופה עוד פתוחה":d.status==="submitted"?"הוגש ✓":d.status==="approved"?"אושר, נשאר להגיש":d.status==="prepared"?"מוכן, מחכה לאישור":"עוד לא הוכן";
-  const dlCls=d.period_open?"":d.status==="submitted"?"ok":d.days_left<0?"err":"warn";
-  el.innerHTML=`
-  ${overview}
-  <div class="hello"><h2>${esc(S.biz.name)}</h2><span class="muted">${dstr(h.today)}</span></div>
-  ${h.all_clear?'<div class="clear">✅ הכל בסדר — אין משהו שדורש אותך כרגע</div>':'<h3>מה צריך ממך עכשיו</h3>'}
-  ${tasks}
-  <div class="kpis"><div class="kpi"><b>${money(h.month.income)}</b><span>הכנסות החודש</span><small class="muted">מתחילת השנה ${money(h.year.income)}</small></div><div class="kpi"><b>${money(h.month.expenses)}</b><span>הוצאות מוכרות</span><small class="muted">מתחילת השנה ${money(h.year.expenses)}</small></div><div class="kpi"><b>${money(h.month.profit)}</b><span>רווח החודש</span><small class="muted">מתחילת השנה ${money(h.year.profit)}</small></div></div>
-  <div class="card hero"><h3 style="margin-bottom:4px">דוח מע"מ — ${esc(d.period_label)}</h3><span class="pill ${dlCls}">${dl}</span><p class="muted" style="margin:8px 0 0">להגשה עד <b>${dstr(d.due)}</b> · ${when}${prev.status==="submitted"&&d!==prev?` · ${esc(prev.period_label)} הוגש${prev.submission_ref?` (אישור ${esc(prev.submission_ref)})`:""} ✓`:""}</p>
-    <p class="muted" style="margin:6px 0 0">${esc(h.deadline_note.verified?"":"המועד לפי פרסום רשות המסים (ה-15 בחודש); אם הוא חל בשבת או בחג — נדחה ליום העסקים הבא. לאימות מול הלוח הרשמי.")}</p></div>
-  <label class="drop" id="drop" tabindex="0" role="button" aria-label="העלאת חשבוניות וקבלות"><big>📥</big><strong>גררו לכאן חשבוניות וקבלות</strong><span class="muted">PDF, תמונה, טקסט או קובץ מייל · אפשר גם להדביק (Ctrl+V) צילום מסך</span><input type="file" id="file" multiple accept=".pdf,.txt,.eml,.htm,.html,image/*" class="hide"></label>
-  <div style="margin:-4px 0 12px"><button class="sec sm" id="home-income">➕ רשמתם חשבונית ללקוח? הוסיפו הכנסה</button></div>
-  <details class="card"><summary>או הדביקו טקסט של חשבונית</summary><textarea id="paste" placeholder="הדביקו כאן את תוכן החשבונית"></textarea><button class="act" id="paste-go" style="margin-top:8px">קליטה</button></details>
-  <div class="card" id="channels"><h3>איך חשבוניות מגיעות אליי</h3>
-    <p class="muted">הכי נוח: לא להעלות כלום ידנית. מגדירים פעם אחת, וחשבוניות ממייל וקבלות מוואטסאפ נקלטות לבד.</p>
-    <div style="margin:10px 0"><b>📧 מייל</b> ${conn.email.address?'<span class="pill ok">פעיל</span>':'<span class="pill warn">לא מחובר בשרת</span>'}
-      ${conn.email.address?`<div class="copy" style="margin-top:6px"><code id="mail">${esc(conn.email.address)}</code><button class="sec sm" id="copy-mail">העתקה</button></div><p class="muted">מעבירים לכתובת הזו חשבוניות (או מגדירים בתיבה כלל העברה אוטומטית מהספקים).</p>`:`<p class="muted">כדי להפעיל: להגדיר בשרת תיבת דואר (CPA_AI_IMAP_*) או דומיין קליטה. ההוראות ב-README.</p>`}</div>
-    <div style="margin:10px 0"><b>💬 וואטסאפ</b> ${conn.whatsapp.configured?'<span class="pill ok">פעיל בשרת</span>':'<span class="pill warn">לא מחובר בשרת</span>'}
-      <div class="row" style="margin-top:6px"><label>המספר שלכם<input id="wa-phone" inputmode="tel" placeholder="050-1234567" value="${esc(conn.whatsapp.phone||"")}"></label><button class="sec" id="wa-save">שמירה</button></div>
-      <p class="muted">אחרי החיבור: שולחים תמונה של קבלה למספר העסק ומקבלים תשובה מיד. אפשר גם לכתוב <b>סטטוס</b> או <b>מה חסר</b>.</p></div>
-  </div>`;
-  el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go,b.dataset.anchor||undefined));
-  el.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{store("cpa_biz",b.dataset.pick);loadBiz().then(()=>go("home"))});
-  const bb=el.querySelector("[data-bulk]");if(bb)bb.onclick=bulkConfirm;
-  const drop=$("drop"),file=$("file");
-  drop.onclick=e=>{if(e.target!==file)file.click()};drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}};
-  file.onchange=()=>uploadFiles(file.files);
-  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
-  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
-  drop.addEventListener("drop",e=>uploadFiles(e.dataTransfer.files));
-  $("paste-go").onclick=pasteText;$("home-income").onclick=addIncome;
-  const cm=$("copy-mail");if(cm)cm.onclick=async()=>{try{await navigator.clipboard.writeText($("mail").textContent);toast("הכתובת הועתקה",true)}catch(e){toast("אפשר להעתיק ידנית מהשדה")}};
-  $("wa-save").onclick=async()=>{try{await api(`/api/v1/businesses/${bid()}/whatsapp-phone?phone=${encodeURIComponent($("wa-phone").value)}`,{method:"PUT"});toast("המספר נשמר",true);renderHome()}catch(e){toast(e.message)}};
-}
-async function uploadFiles(files){
-  if(!files||!files.length||!S.biz)return;const fd=new FormData();for(const f of files)fd.append("files",f);
-  toast("מעלה וקורא…",true);
-  try{const r=await api(`/api/v1/businesses/${bid()}/documents/upload`,{method:"POST",body:fd});
-    const n=r.documents.length,nr=r.needs_review.length,nd=r.duplicates.length,parts=[];if(n)parts.push(n===1?"נקלט מסמך אחד":`נקלטו ${n} מסמכים`);if(nr)parts.push(nr===1?"אחד צריך בדיקה":`${nr} צריכים בדיקה`);if(nd)parts.push(nd===1?"כפילות אחת דולגה":`${nd} כפילויות דולגו`);
-    if(!parts.length)parts.push(r.notes[0]||"לא זוהתה חשבונית");toast(parts.join(" · "),r.documents.length>0);renderHome()}catch(e){toast(e.message)}}
-async function pasteText(){const t=$("paste").value.trim();if(!t)return;try{const d=await api(`/api/v1/businesses/${bid()}/documents/text`,{method:"POST",json:{text:t}});toast(d.status==="confirmed"?"נקלט ונרשם ✓":"נקלט — צריך בדיקה קצרה",d.status==="confirmed");renderHome()}catch(e){toast(e.message)}}
-document.addEventListener("paste",e=>{if(S.view!=="home"||!S.biz||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;const files=[...(e.clipboardData?.files||[])];if(files.length){e.preventDefault();uploadFiles(files)}});
-async function bulkConfirm(){const who=store("cpa_actor");if(!who)return openSettings("כדי לאשר צריך לרשום מי אתם");
-  try{const r=await api(`/api/v1/businesses/${bid()}/documents/bulk-confirm?reviewer=${encodeURIComponent(who)}`,{method:"POST"});toast(`אושרו ${r.confirmed.length}${r.skipped.length?` · ${r.skipped.length} נשארו לבדיקה ידנית`:""}`,true);renderHome()}catch(e){toast(e.message)}}
-
-/* ───────── מסמכים ───────── */
-function findingsHtml(d){const f=d.decision.findings||[];if(!f.length)return"";
-  const one=x=>`<div class="f ${x.severity}">${x.severity==="error"?"⛔":x.severity==="warning"?"⚠️":"ℹ️"} ${esc(x.message)}</div>`;
-  const key=f.filter(x=>x.severity!=="info");const rest=f.filter(x=>x.severity==="info");
-  return key.slice(0,2).map(one).join("")+((key.length>2||rest.length)?`<details><summary>עוד ${key.length-2>0?key.length-2:0}${rest.length?` +${rest.length} הערות`:""}</summary>${[...key.slice(2),...rest].map(one).join("")}</details>`:"")}
-function docCard(d){const e=d.extracted,x=d.decision,[ic,srcName]=SRC[d.source]||["📄",d.source];const [cls,stName]=STATUS[d.status]||["",d.status];
-  const who=e.vendor_name||e.customer_name||(d.attachment_name?`קובץ: ${d.attachment_name}`:"מסמך ללא שם");
-  const act=d.status==="pending_review"?`<button class="act sm" data-rv="${d.id}" data-a="confirm">✓ אישור</button><button class="sec sm" data-edit="${d.id}">✎ תיקון</button><button class="ghost sm" data-rv="${d.id}" data-a="reject">דחייה</button>`:"";
-  const ask=(x.findings||[]).some(f=>f.code==="ALLOCATION_MISSING")?`<button class="sec sm" data-ask="${d.id}">✉️ בקשה מהספק</button>`:"";
-  const orig=d.attachment_name?`<button class="ghost sm" data-file="${d.id}">📎 המקור</button>`:"";
-  const q=`<button class="ghost sm" data-q="${d.id}" data-who="${esc(who)}">💬 שאלה</button>`+(d.status==="confirmed"?`<button class="ghost sm" data-reopen="${d.id}">↩️ החזרה לבדיקה</button>`:"");
-  return `<article class="doc"><div class="d-top"><b>${esc(who)}</b><span class="amt">${money2(x.total_amount)}</span></div>
-   <div class="d-meta"><span class="pill ${cls}">${stName}</span><span title="${esc(srcName)}">${ic} ${esc(srcName)}</span><span>${dstr(e.doc_date)}</span>${x.category_label&&x.category!=="unknown"?`<span>· ${esc(x.category_label)}</span>`:""}${d.direction==="income"?'<span class="pill">הכנסה</span>':""}${x.payment_method==="cash"?'<span class="pill warn">💵 מזומן</span>':""}${e.doc_type==="credit_invoice"?'<span class="pill">↩️ זיכוי</span>':""}${d.period_date?`<span class="pill warn" title="הגיע אחרי שהתקופה אושרה">⏰ מדווח ב-${dstr(d.period_date)}</span>`:""}${d.paid_on?`<span class="pill ok">שולם ${dstr(d.paid_on)}</span>`:""}${x.is_foreign_vendor?`<span class="pill">🌍 ספק זר${x.currency&&x.currency!=="ILS"?" · "+esc(x.currency):""}</span>`:""}</div>
-   ${findingsHtml(d)}<div class="d-act">${act}${ask}${orig}${q}</div></article>`}
-async function renderDocs(){
-  const el=$("v-docs");if(!S.biz){el.innerHTML='<div class="card">קודם יוצרים עסק</div>';return}
-  el.innerHTML=skeleton(4);
-  const qs=(S.search?"&q="+encodeURIComponent(S.search):"")+(S.dir?"&direction="+S.dir:"");
-  const [docs,h]=await Promise.all([api(`/api/v1/businesses/${bid()}/documents?limit=100${S.filter?"&status="+S.filter:""}${qs}`),api(`/api/v1/businesses/${bid()}/home`)]);S.home=h;drawNav();
-  const chips=[["pending_review","מחכים לבדיקה"],["","הכל"],["confirmed","מאושרים"],["rejected","נדחו"]].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join("");
-  const bulk=h.counts.bulk_ready&&S.filter==="pending_review"?`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>${h.counts.bulk_ready}</b> מסמכים בטוחים לאישור (בלי שגיאות, עם כלל מאומת)</span><button class="act" data-bulk="1">✓ אשרו את כולם</button></div>`:"";
-  el.innerHTML=`<div class="row" style="align-items:center"><h2 style="flex:1;margin:0">מסמכים</h2><button class="sec" id="add-income">➕ הכנסה</button></div><div class="chips" style="margin-top:12px" role="group" aria-label="סינון">${chips}</div>
-   <div class="row" style="margin:8px 0"><label>חיפוש (ספק, לקוח, מספר, סכום…)<input id="d-search" type="search" value="${esc(S.search||"")}" placeholder="למשל: אופיס, 1180, 513456780"></label>
-   <label>סוג<select id="d-dir"><option value="">הכל</option><option value="expense" ${S.dir==="expense"?"selected":""}>הוצאות</option><option value="income" ${S.dir==="income"?"selected":""}>הכנסות</option></select></label></div>${bulk}${docs.length?docs.map(docCard).join(""):'<div class="card muted">אין כאן מסמכים. 🎉</div>'}`;
-  $("add-income").onclick=addIncome;
-  let timer;$("d-search").oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>{S.search=e.target.value.trim();renderDocs().then(()=>{const i=$("d-search");i.focus();i.setSelectionRange(i.value.length,i.value.length)})},350)};
-  $("d-dir").onchange=e=>{S.dir=e.target.value;renderDocs()};
-  el.querySelectorAll("[data-reopen]").forEach(b=>b.onclick=async()=>{if(!confirm("להחזיר את המסמך לבדיקה? הוא יצא מהדוחות עד לאישור מחדש."))return;try{await api(`/api/v1/documents/${b.dataset.reopen}/reopen`,{method:"POST"});toast("הוחזר לבדיקה",true);renderDocs()}catch(e){toast(e.message)}});
-  el.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;renderDocs()});
-  const bb=el.querySelector("[data-bulk]");if(bb)bb.onclick=async()=>{await bulkConfirm();renderDocs()};
-  el.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>reviewDoc(+b.dataset.rv,b.dataset.a));
-  el.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editDoc(+b.dataset.edit));
-  el.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>openOriginal(+b.dataset.file));
-  el.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>askVendor(+b.dataset.ask));
-  el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>newThread({kind:"question",document_id:+b.dataset.q,title:`שאלה על ${b.dataset.who}`}));
-}
-async function askVendor(id){const d=await api(`/api/v1/documents/${id}`);const e=d.extracted,x=d.decision;
-  const msg=`שלום, בחשבונית${e.doc_number?` מס' ${e.doc_number}`:""}${e.doc_date?` מתאריך ${dstr(e.doc_date)}`:""} על סך ${money2(x.pre_vat_amount)} לפני מע"מ חסר מספר הקצאה ממערכת "חשבוניות ישראל". בלי המספר אין לי אפשרות לנכות את המע"מ. אשמח לקבל חשבונית מעודכנת עם מספר הקצאה. תודה!`;
-  try{await navigator.clipboard.writeText(msg);toast("ההודעה הועתקה — הדביקו אותה לספק במייל או בוואטסאפ",true)}catch(err){openForm("הודעה לספק",[{name:"m",label:"אפשר להעתיק ידנית",value:msg}],async()=>{},"סגירה")}}
-function addIncome(){if(!S.biz)return;openForm("רישום הכנסה — חשבונית שהפקתם ללקוח",[
-  {name:"doc_date",label:"תאריך",type:"date",value:new Date().toISOString().slice(0,10),required:true},
-  {name:"doc_type",label:"סוג המסמך",type:"select",value:"tax_invoice",options:[["tax_invoice","חשבונית מס"],["tax_invoice_receipt","חשבונית מס / קבלה"],["credit_invoice","חשבונית זיכוי"]]},
-  {name:"customer_name",label:"שם הלקוח"},{name:"customer_id",label:"מספר עוסק של הלקוח (אם יש)"},{name:"doc_number",label:"מספר המסמך"},
-  {name:"pre_vat_amount",label:'סכום לפני מע"מ',type:"number",step:"0.01",required:true},
-  {name:"withholding_tax",label:"ניכוי במקור שהלקוח ניכה (אם יש)",type:"number",step:"0.01",value:0},
-  {name:"allocation_number",label:"מספר הקצאה (חשבוניות ישראל)"},
-  {name:"n",type:"note",label:'המע"מ מחושב אוטומטית לפי שיעור התאריך. חשבונית מעל הסף דורשת מספר הקצאה.'}],
-  async v=>{await api(`/api/v1/businesses/${bid()}/income`,{method:"POST",json:{doc_date:v.doc_date,doc_type:v.doc_type,customer_name:v.customer_name||null,customer_id:v.customer_id||null,doc_number:v.doc_number||null,pre_vat_amount:v.pre_vat_amount,withholding_tax:v.withholding_tax||0,allocation_number:v.allocation_number||null}});
-    toast("ההכנסה נרשמה ✓",true);render(S.view)},"רישום")}
-function needActor(){const w=store("cpa_actor");if(!w){openSettings("כדי לאשר או לדחות צריך לרשום מי אתם");return null}return w}
-async function reviewDoc(id,action){const who=needActor();if(!who)return;
-  try{await api(`/api/v1/documents/${id}/review`,{method:"POST",json:{action,reviewer:who}});toast(action==="confirm"?"אושר ✓":"נדחה",true);renderDocs()}catch(e){toast(e.message)}}
-const SAFE_VIEW=["application/pdf","image/jpeg","image/png","image/gif","image/webp","text/plain"];
-async function openOriginal(id){try{const r=await api(`/api/v1/documents/${id}/file`,{raw:true});const b=await r.blob();
-  const type=(b.type||"").split(";")[0];
-  /* רק סוגים בטוחים נפתחים בלשונית; כל השאר יורד כקובץ — לעולם לא מרנדרים תוכן לא מוכר בדומיין של האפליקציה */
-  if(SAFE_VIEW.includes(type))window.open(URL.createObjectURL(b),"_blank","noopener");else saveBlob(b,`document_${id}`)}catch(e){toast(e.message)}}
-async function editDoc(id){const who=needActor();if(!who)return;const d=await api(`/api/v1/documents/${id}`);const e=d.extracted;
-  openForm("תיקון מסמך לפני אישור",[
-    {name:"vendor_id",label:"מספר עוסק של הספק",value:e.vendor_id||""},
-    {name:"vendor_name",label:"שם הספק",value:e.vendor_name||""},
-    {name:"doc_date",label:"תאריך",type:"date",value:e.doc_date||""},
-    {name:"pre_vat_amount",label:'לפני מע"מ',type:"number",step:"0.01",value:e.pre_vat_amount},
-    {name:"vat_amount",label:'מע"מ',type:"number",step:"0.01",value:e.vat_amount},
-    {name:"total_amount",label:'סה"כ',type:"number",step:"0.01",value:e.total_amount},
-    {name:"allocation_number",label:"מספר הקצאה (אם יש)",value:e.allocation_number||""},
-    {name:"currency",label:"מטבע (בחשבונית זרה — הזינו סכום בש\"ח ושנו ל-₪)",type:"select",value:e.currency||"ILS",options:[["ILS","₪ שקל"],["USD","$ דולר"],["EUR","€ אירו"],["GBP","£ ליש\"ט"]]},
-    {name:"payment_method",label:"אמצעי תשלום",type:"select",value:e.payment_method||"unknown",options:[["unknown","לא ידוע"],["credit_card","כרטיס אשראי"],["bank","העברה בנקאית"],["check","שיק"],["cash","מזומן"]]},
-    {name:"is_foreign_vendor",label:"ספק זר (אין לו מספר עוסק ישראלי)",type:"checkbox",value:!!e.is_foreign_vendor},
-    {name:"category_override",label:"קטגוריה",type:"select",value:"",options:[["","לפי הכללים"],...Object.entries(CATS)]},
-    {name:"n",type:"note",label:"קבעתם קטגוריה? המערכת תזכור אותה לספק הזה בפעם הבאה."},
-  ],async v=>{const c={...e,vendor_id:v.vendor_id||null,vendor_name:v.vendor_name||null,doc_date:v.doc_date||null,allocation_number:v.allocation_number||null,currency:v.currency,payment_method:v.payment_method,is_foreign_vendor:v.is_foreign_vendor,pre_vat_amount:v.pre_vat_amount,vat_amount:v.vat_amount,total_amount:v.total_amount};
-    await api(`/api/v1/documents/${id}/review`,{method:"POST",json:{action:"confirm",reviewer:who,corrections:c,category_override:v.category_override||null}});toast("תוקן ואושר ✓",true);renderDocs()},"שמירה ואישור")}
-
-/* ───────── פניות: עבודה משותפת רו"ח–לקוח ───────── */
-function threadRow(t,showBiz){const me=t.waiting_on===mySide();const st=t.status==="closed"?'<span class="pill ok">סגור</span>':me?'<span class="pill warn">מחכה לך</span>':`<span class="pill">מחכה ל${t.waiting_on==="client"?"לקוח":'רו"ח'}</span>`;
-  return `<button class="ov-row" data-th="${t.id}" data-tb="${t.business_id}" style="text-align:start"><span class="ov-name"><b>${esc(t.title)}</b><br><small class="muted">${showBiz&&t.business_name?esc(t.business_name)+" · ":""}${esc(t.kind_label)} · ${esc(t.last_message)}</small></span>${t.overdue?'<span class="pill err">באיחור</span>':""}${st}</button>`}
-async function renderThreads(){
-  const el=$("v-threads");if(!S.biz){el.innerHTML='<div class="card">קודם יוצרים עסק</div>';return}
-  el.innerHTML=skeleton(3);
-  const [list,inbox]=await Promise.all([api(`/api/v1/businesses/${bid()}/threads`),S.list.length>1?api("/api/v1/inbox"):Promise.resolve(null)]);
-  const open=list.filter(t=>t.status==="open"),closed=list.filter(t=>t.status==="closed");
-  const other=inbox?inbox.threads.filter(t=>t.business_id!==bid()):[];
-  el.innerHTML=`<div class="row" style="align-items:center"><h2 style="margin:0">פניות</h2><button class="act sm" id="th-new">+ פנייה חדשה</button></div>
-   <p class="muted">שאלות, בקשות למסמכים ומשימות בין ${S.me.role==="client"?"לבין רואה החשבון":"המשרד ללקוח"} — במקום אחד, עם תיעוד מלא.</p>
-   ${other.length?`<div class="card"><h3>מחכות לך אצל לקוחות אחרים (${other.length})</h3><div class="ov-list">${other.map(t=>threadRow(t,true)).join("")}</div></div>`:""}
-   <div class="card"><h3>פתוחות (${open.length})</h3>${open.length?`<div class="ov-list">${open.map(t=>threadRow(t)).join("")}</div>`:'<p class="muted">אין פניות פתוחות 🎉</p>'}</div>
-   <div id="th-view"></div>
-   ${closed.length?`<details class="card"><summary>סגורות (${closed.length})</summary><div class="ov-list">${closed.map(t=>threadRow(t)).join("")}</div></details>`:""}`;
-  $("th-new").onclick=()=>newThread({});
-  el.querySelectorAll("[data-th]").forEach(b=>b.onclick=async()=>{if(+b.dataset.tb!==bid()){store("cpa_biz",b.dataset.tb);await loadBiz();S.openThread=+b.dataset.th;return go("threads")}openThread(+b.dataset.th)});
-  if(S.openThread){const id=S.openThread;S.openThread=null;openThread(id)}
-}
-async function openThread(id){const t=await api(`/api/v1/threads/${id}`),v=$("th-view");
-  const msgs=t.messages.map(m=>`<div class="bubble ${m.role==="system"?"system":m.role===mySide()?"me":"other"}">${esc(m.body)}${m.document_id?` <button class="ghost sm" data-doc="${m.document_id}">📄 מסמך #${m.document_id}</button>`:""}<small>${esc(m.author)} · ${new Date(m.created_at).toLocaleString("he-IL")}</small></div>`).join("");
-  v.innerHTML=`<div class="card" id="th-card"><div class="row" style="align-items:center"><h3 style="margin:0">${esc(t.title)}</h3><span class="pill">${esc(t.kind_label)}</span>${t.due_date?`<span class="pill ${t.overdue?"err":""}">עד ${dstr(t.due_date)}</span>`:""}</div>
-   ${t.document_id?`<p class="muted">בנוגע למסמך <button class="ghost sm" data-doc="${t.document_id}">#${t.document_id}</button></p>`:""}
-   <div class="msgs">${msgs}</div>
-   <label>תשובה<textarea id="th-body" placeholder="כתבו כאן…"></textarea></label>
-   <div class="d-act"><button class="act" id="th-send">שליחה</button><label class="sec sm" style="cursor:pointer;display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid var(--line)">📎 צירוף קובץ<input type="file" id="th-file" multiple class="hide"></label>
-   <button class="ghost sm" id="th-st">${t.status==="open"?"סגירת הפנייה":"פתיחה מחדש"}</button></div></div>`;
-  v.scrollIntoView({behavior:"smooth",block:"start"});
-  v.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>openDocFile(+b.dataset.doc));
-  $("th-send").onclick=async()=>{const body=$("th-body").value.trim();if(!body)return;try{await api(`/api/v1/threads/${id}/messages`,{method:"POST",json:{body}});toast("נשלח ✓",true);S.openThread=id;renderThreads()}catch(e){toast(e.message)}};
-  $("th-file").onchange=async()=>{const fs=$("th-file").files;if(!fs.length)return;const fd=new FormData();for(const f of fs)fd.append("files",f);
-    try{const r=await api(`/api/v1/threads/${id}/upload`,{method:"POST",body:fd});toast(`צורפו ${r.documents.length+r.duplicates.length} מסמכים ✓`,true);S.openThread=id;renderThreads()}catch(e){toast(e.message)}};
-  $("th-st").onclick=async()=>{try{await api(`/api/v1/threads/${id}/${t.status==="open"?"close":"reopen"}`,{method:"POST"});renderThreads()}catch(e){toast(e.message)}};
-}
-async function openDocFile(id){try{const d=await api(`/api/v1/documents/${id}`);if(d.attachment_name)return openOriginal(id);toast(`${d.extracted.vendor_name||d.extracted.customer_name||"מסמך"} · ${money2(d.decision.total_amount)} · ${STATUS[d.status]?STATUS[d.status][1]:d.status}`,true)}catch(e){toast(e.message)}}
-function newThread(pre){const staff=S.me.role!=="client";
-  openForm(staff?"פנייה ללקוח":'פנייה לרואה החשבון',[
-    {name:"kind",label:"סוג",type:"select",value:pre.kind||(staff?"document_request":"question"),options:[["question","שאלה"],["document_request","בקשת מסמכים"],["task","משימה"]]},
-    {name:"title",label:"נושא",required:true,value:pre.title||""},
-    {name:"body",label:"פירוט",required:true},
-    {name:"due_date",label:"עד מתי (לא חובה)",type:"date"}],
-  async v=>{const th=await api(`/api/v1/businesses/${bid()}/threads`,{method:"POST",json:{kind:v.kind,title:v.title,body:v.body,due_date:v.due_date||null,document_id:pre.document_id||null}});
-    toast(staff?"נשלח ללקוח ✓":'נשלח לרו"ח ✓',true);S.openThread=th.id;go("threads")},"שליחה")}
-
-/* ───────── בנק ───────── */
-async function renderBank(){
-  const el=$("v-bank");if(!S.biz){el.innerHTML='<div class="card">קודם יוצרים עסק</div>';return}
-  el.innerHTML=skeleton(3);const u=await api(`/api/v1/businesses/${bid()}/bank/unmatched`);
-  const tx=u.transactions_without_document.map(t=>`<div class="doc"><div class="d-top"><b>${esc(t.description||"חיוב")}</b><span class="amt">${money2(Math.abs(t.amount))}</span></div><div class="d-meta"><span>${dstr(t.date)}</span>${t.account==="card"?'<span class="pill">💳 אשראי</span>':'<span class="pill">🏦 בנק</span>'}</div><div class="d-act"><span class="muted" style="align-self:center">יש קבלה? שלחו אותה (מייל / וואטסאפ / גרירה)</span><button class="ghost sm" data-ignore="${t.id}">הוצאה פרטית — להתעלם</button></div></div>`).join("");
-  const nopay=u.documents_without_payment.map(d=>`<div class="doc"><div class="d-top"><b>${esc(d.vendor||"ספק")}</b><span class="amt">${money2(d.total)}</span></div><div class="d-meta"><span>${dstr(d.date)}</span><span class="pill warn">לא נמצא תשלום בבנק</span></div></div>`).join("");
-  const reqBtn=S.me.role!=="client"&&u.transactions_without_document.length?'<button class="sec sm" id="bank-req">📨 לבקש מהלקוח את הקבלות</button>':"";
-  el.innerHTML=`<h2>בנק ואשראי</h2><div class="card"><p class="muted">מייבאים קובץ תנועות מהבנק או מחברת האשראי (CSV, Excel, או הקובץ שהאתר מוריד), והמערכת מתאימה לכל חיוב חשבונית ומראה מה חסר. אפשר גם לחבר שירות שמזרים תנועות אוטומטית (ראו "עוד ← חיבורים").</p>
-   <div class="row"><label>קובץ מהבנק / מחברת האשראי<input type="file" id="bank-file" accept=".csv,.xlsx,.xls,.html,.htm,text/csv"></label><button class="act" id="bank-go">ייבוא</button></div></div>
-   <div class="row" style="align-items:center"><h3 style="margin:0">חיובים בלי קבלה (${u.transactions_without_document.length})</h3>${reqBtn}</div>${tx||'<div class="card muted">אין חיובים פתוחים 🎉</div>'}
-   ${u.documents_without_payment.length?`<h3>חשבוניות בלי תשלום בבנק (${u.documents_without_payment.length})</h3>${nopay}`:""}`;
-  $("bank-go").onclick=async()=>{const f=$("bank-file").files[0];if(!f)return toast("בחרו קובץ");const fd=new FormData();fd.append("file",f);
-    try{const r=await api(`/api/v1/businesses/${bid()}/bank/import`,{method:"POST",body:fd});toast(`נקלטו ${r.imported} תנועות · הותאמו ${r.auto_matched} אוטומטית${r.skipped_duplicates?` · ${r.skipped_duplicates} כבר היו`:""}`,true);renderBank()}catch(e){toast(e.message)}};
-  el.querySelectorAll("[data-ignore]").forEach(b=>b.onclick=async()=>{try{await api(`/api/v1/bank/${b.dataset.ignore}/ignore`,{method:"POST"});renderBank()}catch(e){toast(e.message)}});
-  const rq=$("bank-req");if(rq)rq.onclick=async()=>{try{const th=await api(`/api/v1/businesses/${bid()}/threads/request-receipts`,{method:"POST"});toast(th?"הבקשה נשלחה ללקוח ✓ — תיסגר לבד כשכל הקבלות יגיעו":"כל החיובים כבר התבקשו",true)}catch(e){toast(e.message)}};
-}
-
-/* ───────── דוחות ───────── */
-function reportCard(r){const p=r.payload,[cls,st]=STATUS[r.status]||["",r.status];let k="";
-  if(r.kind==="vat_period")k=`<div class="kpis"><div class="kpi"><b>${money(p.sales.output_vat)}</b><span>מע"מ עסקאות</span></div><div class="kpi"><b>${money(p.inputs.fixed_assets_vat+p.inputs.other_vat)}</b><span>מע"מ תשומות</span></div><div class="kpi"><b>${money(Math.abs(p.vat_payable))}</b><span>${p.vat_payable>=0?"לתשלום":"להחזר"}</span></div></div>`;
-  if(r.kind==="income_tax_advance")k=`<div class="kpis"><div class="kpi"><b>${money(p.turnover_pre_vat)}</b><span>מחזור</span></div><div class="kpi"><b>${p.advance_rate_percent}%</b><span>שיעור</span></div><div class="kpi"><b>${money(p.advance_payable)}</b><span>מקדמה</span></div></div>`;
-  if(r.kind==="annual_estimate")k=`<div class="kpis"><div class="kpi"><b>${money(p.business_profit)}</b><span>רווח (אחרי פחת)</span></div><div class="kpi"><b>${money(p.estimated_income_tax)}</b><span>מס הכנסה</span><small class="muted">+ ביטוח לאומי ${money(p.social_security&&p.social_security.total)}</small></div><div class="kpi"><b>${money(p.total_burden)}</b><span>נטל כולל</span><small class="muted">${Math.round((p.effective_rate||0)*100)}% מהרווח</small></div>${p.prepaid?`<div class="kpi"><b>${money(Math.abs(p.income_tax_balance))}</b><span>${p.income_tax_balance<0?"צפוי החזר":"יתרה לתשלום"}</span><small class="muted">שולם מראש ${money(p.prepaid.total)} (מקדמות + ניכוי במקור)</small></div>`:""}</div>${(p.depreciation||[]).length?`<p class="muted">פחת על ${p.depreciation.length} נכסים: ${money(p.recognized_expenses_by_category.depreciation)}</p>`:""}`;
-  const w=(p.warnings||[]).map(x=>`<div class="f warning">⚠️ ${esc(x)}</div>`).join("");
-  const KIND={vat_period:'מע"מ תקופתי',income_tax_advance:"מקדמות מס הכנסה",annual_estimate:"הערכה שנתית"};
-  const appr=r.status==="approved"?`<p class="muted">אושר ע"י ${esc(r.approved_by)} (${esc(r.approver_license_type)} ${esc(r.approver_license_number)})${r.submitted_at?` · הוגש, אישור ${esc(r.submission_ref)}`:""}</p>`:"";
-  const act=!S.me.can_sign?(r.status==="prepared"?'<span class="muted">ממתין לאישור המייצג</span>':r.status==="approved"&&!r.submitted_at?'<span class="muted">אושר — המייצג מגיש</span>':""):r.status==="prepared"?`<button class="act" data-approve="${r.id}">אישור מייצג</button>`:r.status==="approved"&&!r.submitted_at?`<button class="act" data-submit="${r.id}">סימון כהוגש</button>`:"";
-  return `<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">${KIND[r.kind]} · ${dstr(r.period_start)} – ${dstr(r.period_end)}</h3><span class="pill ${cls}" style="flex:0 0 auto">${r.submitted_at?"הוגש":st}</span></div>${k}${w}${appr}<div class="d-act">${act}</div></div>`}
-async function renderReports(){
-  const el=$("v-reports");if(!S.biz){el.innerHTML='<div class="card">קודם יוצרים עסק</div>';return}
-  const reps=(await api(`/api/v1/businesses/${bid()}/reports`)).filter(r=>r.status!=="superseded");
-  const now=new Date();
-  el.innerHTML=`<h2>דוחות</h2><div class="banner">המערכת מכינה. מייצג מורשה (רו"ח, יועץ מס או עו"ד) מאשר, ורק הוא מגיש לרשות המסים.</div>
-   <div class="card"><h3>הכנת דוח</h3><div class="row"><label>סוג<select id="r-kind"><option value="vat_period">מע"מ תקופתי</option><option value="income_tax_advance">מקדמות מס הכנסה</option><option value="annual_estimate">הערכה שנתית</option></select></label><label>שנה<input id="r-year" type="number" value="${now.getFullYear()}"></label><label>חודש<input id="r-month" type="number" min="1" max="12" value="${now.getMonth()||12}"></label><button class="act" id="r-go">הכנה</button></div>
-   <div class="row hide" id="r-annual" style="margin-top:10px"><label>נקודות זיכוי<input id="r-cp" type="number" step="0.25" value="2.25"></label><label>תרומות השנה (₪)<input id="r-don" type="number" value="0"></label><label>הפסד מועבר משנים קודמות (₪)<input id="r-loss" type="number" value="0"></label></div></div>
-   <div class="card"><h3>חבילה לרואה החשבון</h3><p class="muted">קובץ אחד עם טבלת אקסל, הדוח המוכן וכל מסמכי המקור של התקופה.</p><div class="row"><label>שנה<input id="p-year" type="number" value="${now.getFullYear()}"></label><label>חודש בתקופה<input id="p-month" type="number" min="1" max="12" value="${now.getMonth()||12}"></label><button class="sec" id="p-go">הורדת חבילה</button><button class="ghost" id="u-go">קובץ מבנה אחיד (טיוטה)</button><button class="ghost" id="j-go">יומן פקודות (CSV)</button><button class="ghost" id="x-go">חוברת Excel שנתית</button></div></div>
-   ${reps.length?reps.map(reportCard).join(""):'<div class="card muted">עוד לא הוכנו דוחות.</div>'}`;
-  const toggleAnnual=()=>$("r-annual").classList.toggle("hide",$("r-kind").value!=="annual_estimate");$("r-kind").onchange=toggleAnnual;toggleAnnual();
-  $("r-go").onclick=async()=>{const k=$("r-kind").value,q=new URLSearchParams({kind:k,year:$("r-year").value});if(k!=="annual_estimate")q.set("month",$("r-month").value);else{q.set("credit_points",$("r-cp").value||2.25);q.set("donations",$("r-don").value||0);q.set("carried_loss",$("r-loss").value||0)}
-    try{await api(`/api/v1/businesses/${bid()}/reports?${q}`,{method:"POST"});toast("הדוח הוכן",true);renderReports()}catch(e){toast(e.message)}};
-  $("p-go").onclick=async()=>{try{const r=await api(`/api/v1/businesses/${bid()}/accountant-package?year=${$("p-year").value}&month=${$("p-month").value}`,{raw:true});saveBlob(await r.blob(),`package_${$("p-year").value}-${$("p-month").value}.zip`)}catch(e){toast(e.message)}};
-  $("u-go").onclick=async()=>{try{const r=await api(`/api/v1/businesses/${bid()}/unified-file?year=${$("p-year").value}`,{raw:true});saveBlob(await r.blob(),`unified_${$("p-year").value}.zip`)}catch(e){toast(e.message)}};
-  $("x-go").onclick=async()=>{try{const r=await api(`/api/v1/businesses/${bid()}/export/annual-xlsx?year=${$("p-year").value}`,{raw:true});saveBlob(await r.blob(),`annual_${$("p-year").value}.xlsx`)}catch(e){toast(e.message)}};
-  $("j-go").onclick=async()=>{try{const r=await api(`/api/v1/businesses/${bid()}/export/journal?year=${$("p-year").value}`,{raw:true});saveBlob(await r.blob(),`journal_${$("p-year").value}.csv`)}catch(e){toast(e.message)}};
-  el.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>approve(+b.dataset.approve));
-  el.querySelectorAll("[data-submit]").forEach(b=>b.onclick=()=>markSubmitted(+b.dataset.submit));
-}
-function approve(id){openForm("אישור מייצג מורשה",[
-  {name:"approver_name",label:"שם המאשר",required:true,value:store("cpa_actor")||""},
-  {name:"license_type",label:"סוג רישיון",type:"select",value:"cpa",options:[["cpa","רואה חשבון"],["tax_advisor","יועץ מס"],["lawyer","עורך דין"]]},
-  {name:"license_number",label:"מספר רישיון",required:true},
-  {name:"attest",label:"אני מאשר/ת שבדקתי את הדוח ואני נושא/ת באחריות המקצועית לנכונותו",type:"checkbox",value:false}],
-  async v=>{if(!v.attest)throw new Error("יש לסמן את ההצהרה כדי לאשר");await api(`/api/v1/reports/${id}/approve`,{method:"POST",json:v});toast("הדוח אושר",true);renderReports()},"אישור")}
-function markSubmitted(id){openForm("סימון כהוגש",[{name:"n",type:"note",label:"המערכת לא מגישה לרשות המסים. אחרי שהמייצג הגיש, רושמים כאן את מספר האישור שקיבל."},{name:"reference",label:"מספר אישור הגשה",required:true}],
-  async v=>{await api(`/api/v1/reports/${id}/mark-submitted?reference=${encodeURIComponent(v.reference)}`,{method:"POST"});toast("נרשם כהוגש ✓",true);renderReports()},"שמירה")}
-
-/* ───────── עוד: יועץ, כללים, יומן, פרטיות, ספקים ───────── */
-async function renderMore(){
-  const el=$("v-more");
-  el.innerHTML=`<h2>עוד</h2>
-  <details class="card" id="m-advisor"><summary><b>💡 יועץ תכנון מס</b></summary>
-    <div class="banner" style="margin-top:8px">הצעות לגיטימיות בלבד, על בסיס החוק. סכומים שמבוססים על נתון שלא אומת מסומנים. להכנה לשיחה עם המייצג — לא ייעוץ מחייב.</div>
-    <div class="row"><label>שנה<input id="a-year" type="number" value="${new Date().getFullYear()}"></label>
-      <label>תחזית רווח שנתי (₪)<input id="a-proj" type="number" placeholder="ריק = לפי הנתונים עד היום"></label>
-      <label>נקודות זיכוי<input id="a-cp" type="number" step="0.25" value="2.25"></label></div>
-    <div class="row" style="margin-top:8px"><label>פנסיה שכבר הופקדה השנה (₪)<input id="a-pen" type="number" value="0"></label>
-      <label>קרן השתלמות שהופקדה (₪)<input id="a-ker" type="number" value="0"></label>
-      <label>תרומות השנה (₪)<input id="a-don" type="number" value="0"></label>
-      <label>הפסד מועבר (₪)<input id="a-loss" type="number" value="0"></label>
-      <button class="act" id="a-go">הרצת יועץ</button></div>
-    <div id="a-out"></div>
-    <h3 style="margin-top:18px">🎯 תכנון משולב: איך לחלק את הכסף הפנוי עד סוף השנה</h3>
-    <p class="muted">המערכת בודקת כל שקל במודל המס המלא (מדרגות, ביטוח לאומי, תקרות) ומחלקת אותו למקום שחוסך הכי הרבה. משתמשת גם בנתוני הפנסיה, הקרן והתחזית שלמעלה.</p>
-    <div class="row"><label>כסף פנוי להפקדות עד 31.12 (₪)<input id="o-budget" type="number" value="20000"></label>
-      <label>תרומות שממילא מתכננים (₪)<input id="o-don" type="number" value="0"></label>
-      <label>תחזית רווח לשנה הבאה (₪)<input id="o-next" type="number" placeholder="לבדיקת תזמון הכנסה"></label></div>
-    <details style="margin-top:8px"><summary>🪖 מתכננים מילואים?</summary><div class="row" style="margin-top:8px"><label>ימי מילואים צפויים<input id="o-days" type="number" value="0"></label>
-      <label>הכנסה חודשית שלפיה נקבעו המקדמות לביטוח לאומי<input id="o-base" type="number" value="0"></label>
-      <label>הכנסה חודשית אמיתית צפויה<input id="o-real" type="number" value="0"></label></div></details>
-    <button class="act" id="o-go" style="margin-top:8px">חישוב תכנון</button><div id="o-out"></div>
-    <h3 style="margin-top:18px">🧮 מה אם...</h3>
-    <p class="muted">בנו תרחישים וראו מה ישתנה בנטל המס (מס הכנסה + ביטוח לאומי) לפני שמחליטים.</p>
-    <div id="wi-list"></div>
-    <div class="row"><label>הוסיפו תרחיש<select id="wi-type"></select></label><button class="sec" id="wi-add">+ הוספה</button><button class="act" id="wi-run">חישוב</button></div>
-    <div id="wi-out"></div></details>
-  <details class="card" id="m-health"><summary><b>🩺 בדיקת ספרים</b></summary><div class="row" style="margin:8px 0"><label>שנה<input id="h-year" type="number" value="${new Date().getFullYear()}"></label><button class="sec" id="h-go">בדיקה</button></div><div id="health"></div></details>
-  <details class="card" id="m-close"><summary><b>✅ סגירת שנה</b></summary><div class="row" style="margin:8px 0"><label>שנה<input id="c-year" type="number" value="${new Date().getFullYear()}"></label><button class="sec" id="c-go">הצגה</button></div><div id="close"></div></details>
-  <details class="card" id="m-cash"><summary><b>📅 תחזית תזרים</b></summary><div id="cash"></div></details>
-  <details class="card" id="m-parties"><summary><b>👥 ספקים ולקוחות</b></summary><div class="row" style="margin:8px 0"><label>שנה<input id="pa-year" type="number" value="${new Date().getFullYear()}"></label><button class="sec" id="pa-go">הצגה</button></div><div id="parties"></div></details>
-  <details class="card" id="m-profile"><summary><b>👤 כרטיס לקוח</b></summary><div id="prof"></div></details>
-  <details class="card" id="m-conn"><summary><b>🔌 חיבורים וקריאת מסמכים</b></summary><div id="conn"></div></details>
-  <details class="card" id="m-ar"><summary><b>💰 גבייה מלקוחות</b></summary><div id="ar"></div></details>
-  <details class="card" id="m-pnl"><summary><b>📈 רווח והפסד לפי חודש</b></summary><div class="row" style="margin:8px 0"><label>שנה<input id="pnl-year" type="number" value="${new Date().getFullYear()}"></label><button class="sec" id="pnl-go">הצגה</button></div><div id="pnl"></div></details>
-  <details class="card" id="m-vendors"><summary><b>🧠 מה המערכת למדה</b></summary><div id="vend"></div></details>
-  <details class="card" id="m-rules"><summary><b>📚 כללי המס ומקורותיהם</b></summary><div id="rules"></div></details>
-  <details class="card" id="m-audit"><summary><b>🧾 יומן פעולות ופרטיות</b></summary><div class="row" style="margin:8px 0"><button class="sec" id="au-verify">בדיקת שלמות היומן</button><button class="sec" id="pv-export">ייצוא כל המידע</button><button class="ghost" id="pv-purge">מחיקת טקסט גולמי</button></div><div id="audit"></div></details>`;
-  $("a-go").onclick=runAdvisor;initWhatIf();$("o-go").onclick=runOptimize;
-  $("m-profile").addEventListener("toggle",e=>e.target.open&&loadProfile());
-  $("m-conn").addEventListener("toggle",e=>e.target.open&&loadConn(),{once:true});
-  if(S.openAdvisor){S.openAdvisor=false;$("m-advisor").open=true;setTimeout(()=>$("m-advisor").scrollIntoView({behavior:"smooth",block:"start"}),50)}
-  $("m-vendors").addEventListener("toggle",e=>e.target.open&&loadVendors(),{once:true});
-  $("m-ar").addEventListener("toggle",e=>e.target.open&&loadAR());
-  $("m-health").addEventListener("toggle",e=>e.target.open&&loadHealth(),{once:true});$("h-go").onclick=loadHealth;
-  $("m-close").addEventListener("toggle",e=>e.target.open&&loadClose(),{once:true});$("c-go").onclick=loadClose;
-  $("m-cash").addEventListener("toggle",e=>e.target.open&&loadCash());
-  $("m-parties").addEventListener("toggle",e=>e.target.open&&loadParties(),{once:true});$("pa-go").onclick=loadParties;
-  $("m-pnl").addEventListener("toggle",e=>e.target.open&&loadPnl(),{once:true});$("pnl-go").onclick=loadPnl;
-  $("m-rules").addEventListener("toggle",e=>e.target.open&&loadRules(),{once:true});
-  $("m-audit").addEventListener("toggle",e=>e.target.open&&loadAudit(),{once:true});
-  $("au-verify").onclick=async()=>{try{const r=await api("/api/v1/audit/verify");toast(r.ok?`היומן תקין (${r.rows} רשומות)`:`היומן נפגע בשורה ${r.broken_at}`,r.ok)}catch(e){toast(e.message)}};
-  $("pv-export").onclick=async()=>{if(!S.biz)return;try{saveBlob(new Blob([JSON.stringify(await api(`/api/v1/businesses/${bid()}/privacy/export`),null,2)],{type:"application/json"}),`export_${bid()}.json`)}catch(e){toast(e.message)}};
-  $("pv-purge").onclick=async()=>{if(!S.biz||!confirm("למחוק את הטקסט הגולמי של כל המסמכים? רשומות החשבונאות וקבצי המקור יישמרו."))return;try{const r=await api(`/api/v1/businesses/${bid()}/privacy/purge-raw`,{method:"POST"});toast(`נמחק טקסט גולמי מ-${r.purged_documents} מסמכים`,true)}catch(e){toast(e.message)}};
-}
-function advisorQuery(){const q=new URLSearchParams({year:$("a-year").value,credit_points:$("a-cp").value||2.25,existing_pension:$("a-pen").value||0,existing_keren:$("a-ker").value||0,donations:$("a-don").value||0,carried_loss:$("a-loss").value||0});
-  if($("a-proj").value)q.set("projected_profit",$("a-proj").value);return q}
-function strategyHtml(x,i){
-  const d=x.details||{};let extra="";
-  if(x.id==="year_end_calendar")extra=`<ul>${d.items.map(it=>`<li><b>עוד ${it.days_left} ימים (${dstr(it.date)})</b> — ${esc(it.action)}</li>`).join("")}</ul>`;
-  else if(x.id==="credit_points_review")extra=`<p class="muted">אפשר לבדוק זכאות ל: ${d.possible_entitlements.map(esc).join(" · ")}</p>`;
-  const body=`<div class="d-meta"><span class="pill ${x.status==="ready"?"ok":"warn"}">${x.status==="ready"?"מאומת":"דורש אימות"}</span></div>${extra}
-   ${x.id==="year_end_calendar"?"":`<ul>${x.actions.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`}<p class="muted">סיכון: ${esc(x.risk)}</p>
-   <details><summary>בסיס משפטי</summary>${x.basis.map(b=>`<div class="f ${b.verified?"info":"warning"}">${b.verified?"✓":"⚠️"} ${esc(b.citation)}${b.note?` — ${esc(b.note)}`:""}</div>`).join("")}</details>`;
-  /* כרטיס מקופל: הכותרת והסכום תמיד גלויים; הפירוט נפתח בלחיצה. אסטרטגיות עם חיסכון פתוחות כברירת מחדל */
-  return `<details class="doc" ${x.estimated_annual_saving>0&&i<2?"open":""}><summary style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;list-style:none"><b>${esc(x.title)}</b>${x.estimated_annual_saving>0?`<span class="amt">${money(x.estimated_annual_saving)}</span>`:`<span class="muted">מידע</span>`}</summary>${body}</details>`}
-async function runAdvisor(){if(!S.biz)return;$("a-out").innerHTML=skeleton(2);
-  try{const p=await api(`/api/v1/businesses/${bid()}/advisor?${advisorQuery()}`);const pb=p.profit_basis;
-    $("a-out").innerHTML=`${pb.warning?`<div class="banner">${esc(pb.warning)}</div>`:""}
-    <p>רווח לתכנון: <b>${money(pb.profit)}</b> (${pb.basis==="projected"?"תחזית שהזנתם":"לפי הנתונים עד היום"}) · שיעור מס שולי מוערך: <b>${Math.round(p.marginal_rate*100)}%</b> · הערכת חיסכון מההמלצות: <b>${money(p.total_estimated_saving_unverified_inputs)}</b></p>
-    ${p.strategies.map((x,i)=>strategyHtml(x,i)).join("")}
-    <div class="doc"><b>לא מוצע</b><ul>${p.not_offered.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="muted">${esc(p.disclaimer)}</p></div>`}catch(e){$("a-out").innerHTML="";toast(e.message)}}
-
-/* מחשבון מה-אם */
-const SCN={
-  pension:{label:"הפקדה לפנסיה",fields:[["amount","סכום ההפקדה (₪)","number"]]},
-  keren:{label:"הפקדה לקרן השתלמות",fields:[["amount","סכום ההפקדה (₪)","number"]]},
-  donation:{label:"תרומה (סעיף 46)",fields:[["amount","סכום התרומה (₪)","number"]]},
-  equipment:{label:"רכישת ציוד",fields:[["amount","מחיר לפני מע\"מ (₪)","number"],["purchase_date","תאריך רכישה","date"],["asset_class","סוג","select",[["computer","מחשב וציוד היקפי"],["office_equipment","ציוד משרדי"],["furniture","ריהוט"],["other","אחר"]]]]},
-  home_office:{label:"משרד בבית",fields:[["business_rooms","חדרים לעסק","number"],["total_rooms","חדרים בבית","number"],["annual_costs","הוצאות שנתיות: שכירות, ארנונה, חשמל, מים (₪)","number"]]},
-  extra_income:{label:"הכנסה נוספת",fields:[["amount","סכום נוסף (₪)","number"]]},
+{
+/* ===== כלים ===== */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ils = (n, d = 2) => n == null ? '—' : '₪ ' + Number(n).toLocaleString('he-IL', {minimumFractionDigits: d, maximumFractionDigits: d});
+const ils0 = n => ils(n, 0);
+const fd = d => { if (!d) return '—'; const p = String(d).slice(0, 10).split('-'); return `${+p[2]}.${+p[1]}.${p[0].slice(2)}`; };
+const ago = iso => { if (!iso) return '—'; const s = (Date.now() - new Date(iso)) / 1000; if (s < 3600) return 'לפני ' + Math.max(1, Math.round(s / 60)) + ' דק׳'; if (s < 86400) return 'לפני ' + Math.round(s / 3600) + ' שע׳'; const d = Math.round(s / 86400); return d === 1 ? 'אתמול' : 'לפני ' + d + ' ימים'; };
+const ICON = {
+  board: '<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/>',
+  queue: '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/>',
+  inbox: '<path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/>',
+  team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  docs: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  logo: '<path d="M10 8h9l4 4v12H10z" fill="#fff" stroke="none"/><path d="M13 16h7M13 20h5" stroke="#00a862" stroke-width="2" stroke-linecap="round"/>'
 };
-let WI=[];
-function initWhatIf(){$("wi-type").innerHTML=Object.entries(SCN).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");WI=[];drawWhatIf();
-  $("wi-add").onclick=()=>{WI.push({type:$("wi-type").value,vals:{}});drawWhatIf()};$("wi-run").onclick=runWhatIf}
-function drawWhatIf(){$("wi-list").innerHTML=WI.map((w,i)=>`<div class="card" data-i="${i}"><div class="row" style="align-items:flex-end"><b style="flex:0 0 100%">${SCN[w.type].label}</b>${SCN[w.type].fields.map(([k,l,t,o])=>
-    t==="select"?`<label>${esc(l)}<select data-k="${k}">${o.map(([v,n])=>`<option value="${v}" ${w.vals[k]===v?"selected":""}>${n}</option>`).join("")}</select></label>`:`<label>${esc(l)}<input data-k="${k}" type="${t}" value="${esc(w.vals[k]??"")}"></label>`).join("")}<button class="ghost sm" data-rm="${i}">הסרה</button></div></div>`).join("");
-  $("wi-list").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{WI.splice(+b.dataset.rm,1);drawWhatIf()});
-  $("wi-list").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{WI[+el.closest("[data-i]").dataset.i].vals[el.dataset.k]=el.value})}
-function collectWhatIf(){return WI.map(w=>{const o={type:w.type};document.querySelectorAll(`#wi-list [data-i="${WI.indexOf(w)}"] [data-k]`).forEach(el=>{
-    const v=el.value;if(v!=="")o[el.dataset.k]=el.type==="number"?+v:v});return o})}
-async function runWhatIf(){if(!S.biz)return;if(!WI.length)return toast("הוסיפו לפחות תרחיש אחד");
-  const body={year:+$("a-year").value,credit_points:+$("a-cp").value||2.25,existing_pension:+$("a-pen").value||0,existing_keren:+$("a-ker").value||0,donations:+$("a-don").value||0,carried_loss:+$("a-loss").value||0,scenarios:collectWhatIf()};
-  if($("a-proj").value)body.projected_profit=+$("a-proj").value;
-  try{const r=await api(`/api/v1/businesses/${bid()}/advisor/what-if`,{method:"POST",json:body});
-    const sign=n=>n<0?`<b style="color:var(--ok)">${money(n)} ✓ חיסכון</b>`:n>0?`<b style="color:var(--err)">+${money(n)}</b>`:"0 ₪";
-    $("wi-out").innerHTML=`${r.profit_basis.warning?`<div class="banner">${esc(r.profit_basis.warning)}</div>`:""}
-     <p>נטל מס כיום (מס הכנסה + ביטוח לאומי): <b>${money(r.baseline.total_burden)}</b> · שיעור שולי ${Math.round(r.baseline.marginal_rate*100)}%</p>
-     ${r.scenarios.map(x=>`<div class="doc"><div class="d-top"><b>${esc(x.label)}</b><span>${sign(x.delta_total)}</span></div>
-       <div class="d-meta"><span>מס הכנסה ${money(x.delta_income_tax)}</span><span>ביטוח לאומי ${money(x.delta_social_security)}</span><span class="pill ${x.verified?"ok":"warn"}">${x.verified?"מאומת":"דורש אימות"}</span></div>
-       ${x.notes.length?`<ul>${x.notes.map(n=>`<li class="muted">${esc(n)}</li>`).join("")}</ul>`:""}</div>`).join("")}
-     ${r.scenarios.length>1?`<div class="doc"><div class="d-top"><b>כל התרחישים יחד</b><span>${sign(r.combined.delta_total)}</span></div></div>`:""}
-     <p class="muted">${esc(r.disclaimer)}</p>`}catch(e){toast(e.message)}}
-async function runOptimize(){if(!S.biz)return;const n=id=>+$(id).value||0;$("o-out").innerHTML=skeleton(2);
-  const body={year:+$("a-year").value,budget:n("o-budget"),credit_points:+$("a-cp").value||2.25,existing_pension:n("a-pen"),existing_keren:n("a-ker"),
-    carried_loss:n("a-loss"),donations_done:n("a-don"),planned_donations:n("a-don")+n("o-don")};
-  if($("a-proj").value)body.projected_profit=+$("a-proj").value;if($("o-next").value)body.next_year_profit=+$("o-next").value;
-  if(n("o-days")>0)body.reserve={planned_days:n("o-days"),ni_monthly_base:n("o-base"),actual_monthly_income:n("o-real")};
-  try{const r=await api(`/api/v1/businesses/${bid()}/advisor/optimize`,{method:"POST",json:body});const pl=r.plan,b=r.bracket;
-    const rows=pl.allocation.map(a=>`<tr><td><b>${esc(a.label)}</b><br><small class="muted">${esc(a.liquidity)}</small></td><td>${money(a.amount)}</td><td>${Math.round(a.saving_per_shekel*100)}%</td></tr>`).join("");
-    let html=`<div class="kpis"><div class="kpi"><b>${money(pl.total_saving)}</b><span>חיסכון במס ובביטוח לאומי</span><small class="muted">נטל ${money(pl.burden_before)} ← ${money(pl.burden_after)}</small></div>
-      <div class="kpi"><b>${Math.round(b.marginal_rate*100)}%</b><span>שיעור שולי</span><small class="muted">${b.to_lower_bracket?`עוד ${money(b.to_lower_bracket)} ניכויים ותרדו מדרגה`:"מדרגה ראשונה"}</small></div></div>
-      ${rows?`<table class="opt"><thead><tr><th>לאן</th><th>סכום</th><th>חוזר כחיסכון</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="muted">אין כרגע מנוף פנוי שחוסך מס בתקציב הזה.</p>'}
-      ${pl.unused_budget>0?`<p class="muted">נשארו ${money(pl.unused_budget)} — כל התקרות מוצו.</p>`:""}<p class="muted">${esc(pl.note)}</p>`;
-    if(r.timing)html+=`<div class="doc"><b>⏱️ תזמון הכנסה בין השנים</b><p>${r.timing.best_shift>0?`הזזה של כ-${money(r.timing.best_shift)} הכנסה לשנה הבאה חוסכת כ-${money(r.timing.saving)} (שולי השנה ${Math.round(r.timing.this_year_marginal*100)}% מול ${Math.round(r.timing.next_year_marginal*100)}% בשנה הבאה).`:"אין יתרון בהזזת הכנסה — השנה הבאה צפויה באותה מדרגה או גבוהה יותר."}</p><p class="muted">${esc(r.timing.legal_note)}</p></div>`;
-    if(r.reserve_duty){const v=r.reserve_duty;html+=`<div class="doc"><b>🪖 מילואים</b><p>תגמול יומי היום: <b>${money2(v.daily_now)}</b>${v.extra_compensation>0?` · אחרי עדכון הבסיס: <b>${money2(v.daily_if_updated)}</b> — תוספת של כ-<b>${money(v.extra_compensation)}</b> על ${v.planned_days} ימים`:" · עדכון הבסיס לא יגדיל את התגמול"}</p>
-      <ul>${v.actions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="muted">⚠️ ${esc(v.condition)}. ${esc(v.cash_effect)}. ${v.verified?"":"הסכומים מאתר ביטוח לאומי, לא אומתו מול הדף המלא."}</p></div>`}
-    $("o-out").innerHTML=html+`<p class="muted">${esc(r.disclaimer)}</p>`}catch(e){$("o-out").innerHTML="";toast(e.message)}}
-async function loadProfile(){if(!S.biz)return;const p=await api(`/api/v1/businesses/${bid()}/profile`);const staff=S.me.role!=="client";
-  $("prof").innerHTML=`<div class="row"><label>מייל ליצירת קשר<input id="pr-mail" type="email" value="${esc(p.contact_email||"")}"></label><label>תגיות (ענף, סוג ליווי)<input id="pr-tags" value="${esc(p.tags||"")}"></label></div>
-    ${staff?`<label style="margin-top:8px">הערות פנימיות (רק המשרד רואה)<textarea id="pr-notes">${esc(p.internal_notes||"")}</textarea></label>`:""}
-    <p class="muted">פניות פתוחות: ${p.threads.waiting_on_client} מחכות ללקוח · ${p.threads.waiting_on_accountant} מחכות לרו"ח</p><button class="sec" id="pr-save">שמירה</button>`;
-  $("pr-save").onclick=async()=>{const body={contact_email:$("pr-mail").value.trim()||null,tags:$("pr-tags").value.trim()||null};if(staff)body.internal_notes=$("pr-notes").value;
-    try{await api(`/api/v1/businesses/${bid()}/profile`,{method:"PATCH",json:body});toast("נשמר ✓",true)}catch(e){toast(e.message)}}}
-async function loadConn(){if(!S.biz)return;const c=await api(`/api/v1/businesses/${bid()}/connections`),x=c.extraction,yes=b=>b?'<span class="pill ok">פעיל</span>':'<span class="pill warn">לא מוגדר</span>';
-  $("conn").innerHTML=`<p><b>📷 קריאת תמונות ו-PDF סרוק במחשב (OCR)</b> ${yes(x.ocr_local)}<br><span class="muted">נקרא בשרת, בלי לשלוח החוצה. נבדק תמיד בעין לפני אישור.</span></p>
-   <p><b>🤖 קריאה בבינה מלאכותית</b> ${x.llm_provider?`<span class="pill ok">${esc(x.llm_provider)}</span>`:'<span class="pill warn">לא מוגדר</span>'} ${x.llm_consent?'<span class="pill ok">העסק הסכים</span>':'<span class="pill">העסק לא הסכים — לא נשלח</span>'}<br><span class="muted">מדויק יותר בצילומים קשים. נשלח רק בהסכמת העסק.</span></p>
-   <p><b>🏦 הזרמת תנועות בנק/אשראי</b> ${yes(c.transactions.signed)}<br><span class="muted">שירות חיבור בנק שולח לכתובת: </span><code>${esc(c.transactions.webhook_path)}</code><br><span class="muted">חתימה: X-CPA-Signature (HMAC-SHA256). או דרך ה-API עם מפתח: POST /api/v1/businesses/${bid()}/bank/transactions</span></p>`}
-const SEV={high:["err","חמור"],medium:["warn","כדאי לבדוק"],low:["","למידע"]};
-async function loadHealth(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/health?year=${encodeURIComponent($("h-year").value)}`);
-  $("health").innerHTML=`<div class="kpis"><div class="kpi"><b>${r.score}</b><span>מדד בריאות</span><small class="muted">מתוך 100</small></div><div class="kpi"><b>${r.issues.length}</b><span>ממצאים</span></div></div>`+
-   (r.issues.length?r.issues.map(i=>`<div class="doc"><div class="d-top"><b>${esc(i.title)}</b><span class="pill ${SEV[i.severity][0]}">${SEV[i.severity][1]}</span></div><p style="margin:6px 0">${esc(i.detail)}</p><p class="muted" style="margin:0">💡 ${esc(i.action)}</p></div>`).join(""):'<div class="clear">✅ לא נמצא דבר שדורש תיקון</div>')+`<p class="muted">${esc(r.disclaimer)}</p>`}
-async function loadClose(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/year-close?year=${encodeURIComponent($("c-year").value)}`);
-  const ic={done:"✅",todo:"⬜",manual:"📝"};
-  $("close").innerHTML=`<div class="kpis"><div class="kpi"><b>${r.percent}%</b><span>מוכנות לסגירה</span></div></div>`+
-   r.items.map(i=>`<div class="doc"><div class="d-top"><b>${ic[i.status]} ${esc(i.title)}</b>${i.cta&&i.status==="todo"?`<button class="sec sm" data-cgo="${esc(i.cta.view)}" data-anchor="${esc(i.cta.anchor||"")}">${esc(i.cta.label)}</button>`:""}</div><p class="muted" style="margin:4px 0 0">${esc(i.detail)}</p></div>`).join("")+`<p class="muted">${esc(r.disclaimer)}</p>`;
-  $("close").querySelectorAll("[data-cgo]").forEach(b=>b.onclick=()=>go(b.dataset.cgo,b.dataset.anchor||undefined))}
-async function loadCash(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/cashflow`);
-  const mname=m=>HEB_M[+m.slice(5)-1]+" "+m.slice(0,4);
-  $("cash").innerHTML=`<div style="overflow-x:auto"><table class="opt"><thead><tr><th>חודש</th><th>גבייה צפויה</th><th>הוצאות קבועות</th><th>מע"מ</th><th>מקדמות</th><th>נטו</th></tr></thead><tbody>${r.months.map(m=>`<tr><td>${mname(m.month)}</td><td>${money(m.inflow)}</td><td>${money(m.recurring)}</td><td>${money(m.vat)}</td><td>${money(m.advance)}</td><td><b style="color:var(--${m.net<0?"err":"ok"})">${money(m.net)}</b></td></tr>`).join("")}</tbody></table></div>
-   ${r.later_inflow?`<p class="muted">עוד ${money(r.later_inflow)} צפויים להיגבות אחרי התקופה.</p>`:""}<ul class="muted">${r.assumptions.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`}
-const HEB_M=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
-async function loadParties(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/parties?year=${encodeURIComponent($("pa-year").value)}`);
-  const tbl=(rows,title)=>`<h4>${title}</h4>${rows.length?`<table class="opt"><thead><tr><th>שם</th><th>מסמכים</th><th>סה"כ</th><th>חלק</th></tr></thead><tbody>${rows.slice(0,15).map(x=>`<tr><td>${esc(x.name)}${x.categories.length?`<br><small class="muted">${x.categories.map(esc).join(", ")}</small>`:""}</td><td>${x.documents}</td><td>${money(x.total)}</td><td>${Math.round(x.share*100)}%</td></tr>`).join("")}</tbody></table>`:'<p class="muted">אין נתונים</p>'}`;
-  $("parties").innerHTML=tbl(r.customers,"לקוחות")+tbl(r.vendors,"ספקים")}
-async function loadAR(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/receivables`);
-  const B=[["0-30","עד 30 יום"],["31-60","31–60"],["61-90","61–90"],["90+","מעל 90"]];
-  $("ar").innerHTML=`<div class="kpis">${B.map(([k,l])=>`<div class="kpi"><b>${money(r.buckets[k])}</b><span>${l}</span></div>`).join("")}</div><p class="muted">${esc(r.note)}</p>`+
-   (r.items.length?r.items.map(x=>`<div class="row" style="align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span><b>${esc(x.customer||"לקוח")}</b> · ${dstr(x.date)} · ${money(x.amount_due)} <span class="pill ${x.age_days>60?"warn":""}">${x.age_days} ימים</span></span><button class="ghost sm" data-paid="${x.document_id}">התקבל תשלום</button></div>`).join(""):'<p>אין חשבוניות פתוחות 🎉</p>');
-  $("ar").querySelectorAll("[data-paid]").forEach(b=>b.onclick=async()=>{try{await api(`/api/v1/documents/${b.dataset.paid}/mark-paid`,{method:"POST",json:{}});toast("סומן כשולם",true);loadAR()}catch(e){toast(e.message)}})}
-async function loadPnl(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/pnl?year=${encodeURIComponent($("pnl-year").value)}`);
-  const max=Math.max(1,...r.months.map(m=>Math.max(m.income,m.expenses)));const bar=(v,c)=>`<span style="display:inline-block;height:8px;width:${Math.round(Math.max(v,0)/max*100)}%;background:${c};border-radius:4px"></span>`;
-  $("pnl").innerHTML=`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:start">חודש</th><th style="text-align:start">הכנסות</th><th style="text-align:start">הוצאות</th><th style="text-align:start">רווח</th></tr></thead><tbody>${r.months.map(m=>`<tr><td>${m.month.slice(5)}/${m.month.slice(0,4)}</td><td>${money(m.income)}<br>${bar(m.income,"var(--ok)")}</td><td>${money(m.expenses)}<br>${bar(m.expenses,"var(--err)")}</td><td><b>${money(m.profit)}</b></td></tr>`).join("")}<tr><td><b>סה"כ</b></td><td><b>${money(r.total.income)}</b></td><td><b>${money(r.total.expenses)}</b></td><td><b>${money(r.total.profit)}</b></td></tr></tbody></table></div><p class="muted">${esc(r.note)}${r.total.fixed_assets?` · רכוש קבוע השנה: ${money(r.total.fixed_assets)}`:""}</p>`}
-async function loadVendors(){if(!S.biz)return;const r=await api(`/api/v1/businesses/${bid()}/vendor-rules`);
-  $("vend").innerHTML=r.length?r.map(x=>`<div class="row" style="align-items:center;padding:6px 0"><span>${esc(x.vendor_name||x.vendor_id)} → <b>${esc(CATS[x.category]||x.category)}</b></span><button class="ghost sm" data-del="${x.id}">שכח</button></div>`).join(""):'<p class="muted">עוד לא למדתי כלום. כשתתקנו קטגוריה של ספק, אזכור אותה.</p>';
-  $("vend").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await api(`/api/v1/vendor-rules/${b.dataset.del}`,{method:"DELETE"});loadVendors()})}
-async function loadRules(){const r=await api("/api/v1/rules");const v=s=>s.verified?'<span class="pill ok">אומת</span>':'<span class="pill warn">לא אומת</span>';
-  $("rules").innerHTML=`<p>מע"מ: ${r.vat_rates.map(x=>`${dstr(x.from)}: ${Math.round(x.rate*100)}%`).join(" · ")} ${v(r.vat_source)}</p><p>סף מספר הקצאה: ${r.allocation_thresholds.filter(x=>x.threshold).map(x=>`${dstr(x.from)}: ${x.threshold.toLocaleString("he-IL")} ₪`).join(" · ")} ${v(r.allocation_source)}</p>`+
-   r.categories.map(c=>`<div class="doc"><div class="d-top"><b>${esc(c.label)}</b><span>${v(c.source)}</span></div><div class="d-meta"><span>הכרה במס הכנסה ${Math.round(c.income_tax_recognition*100)}%</span><span>ניכוי מע"מ ${Math.round(c.vat_deduction*1000)/10}%</span></div><div class="muted">${esc(c.source.citation)}</div></div>`).join("")}
-async function loadAudit(){const l=await api("/api/v1/audit?limit=100");$("audit").innerHTML=l.map(a=>`<div class="f info">${new Date(a.ts).toLocaleString("he-IL")} · ${esc(a.actor)} · ${esc(a.action)} · ${esc(a.entity)}${a.entity_id!=null?" #"+a.entity_id:""}</div>`).join("")}
+const ic = (k, sz = 18) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const LOGO = `<span class="logo"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">${ICON.logo}</svg></span>`;
+const HEB_M = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+const per = (a, b) => { const [ya, ma] = a.split('-').map(Number), [yb, mb] = b.split('-').map(Number); if (ma === 1 && mb === 12 && ya === yb) return 'שנת ' + ya; return ma === mb ? `${HEB_M[ma - 1]} ${ya}` : `${HEB_M[ma - 1]}${ya !== yb ? ' ' + ya : ''}–${HEB_M[mb - 1]} ${yb}`; };
+const DOC_TYPES = {tax_invoice: 'חשבונית מס', tax_invoice_receipt: 'חשבונית מס/קבלה', receipt: 'קבלה', credit_invoice: 'חשבונית זיכוי', unknown: 'לא ידוע'};
+const LICENSE = {cpa: 'רו״ח', tax_advisor: 'יועץ מס', lawyer: 'עו״ד'};
+const ROLE = {admin: 'מנהל משרד', accountant: 'מנהל/ת חשבונות', client: 'לקוח'};
+const SOURCE = {upload: 'העלאה', email: 'מייל', whatsapp: 'וואטסאפ', manual: 'הזנה', api: 'API'};
 
-/* ───────── הגדרות משתמש ───────── */
-function openSettings(note){openForm("הגדרות",[...(note?[{name:"n",type:"note",label:note}]:[]),
-  {name:"actor",label:"השם שלכם (מופיע ביומן הפעולות)",value:store("cpa_actor")||""},
-  {name:"key",label:"מפתח API (אם השרת דורש)",type:"password",value:store("cpa_key")||""}],
-  async v=>{store("cpa_actor",v.actor);store("cpa_key",v.key);await loadBiz();go(S.view)})}
-$("btn-settings").onclick=()=>openSettings();
-
-/* ───────── אייקונים: סט SVG אחיד שמחליף את האימוג'ים ───────── */
-const ICON_PATHS={
-home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
-receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
-chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
-bank:'<path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>',
-report:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
-more:'<circle class="f" cx="5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="19" cy="12" r="1.7"/>',
-settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
-bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
-target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
-clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/>',
-calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
-sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
-book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
-coins:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
-chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/>',
-pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
-checkc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
-check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
-users:'<circle cx="9" cy="9" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="10" r="2.5"/><path d="M16.5 14.6c2.7.1 4.5 1.9 4.5 4.4"/>',
-user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6"/>',
-plug:'<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>',
-mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
-camera:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-clip:'<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.3a1.7 1.7 0 0 1-2.4-2.4L15 7"/>',
-file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
-send:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
-card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
-cash:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-undo:'<path d="M9 7L4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 0 8"/>',
-flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
-inbox:'<path d="M4 13l2-8h12l2 8"/><path d="M4 13v6h16v-6h-5a3 3 0 0 1-6 0z"/>',
-upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/>',
-plus:'<path d="M12 5v14M5 12h14"/>',
-alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
-xc:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
-info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-pencil:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
-circle:'<circle cx="12" cy="12" r="8"/>'};
-const EMOJI_ICON={"🏠":"home","🧾":"receipt","💬":"chat","🏦":"bank","📑":"report","⋯":"more","⚙":"settings","💡":"bulb","🎯":"target","⏱":"clock","⏰":"clock","🪖":"shield","🧮":"calc","🧠":"sparkles","🤖":"sparkles","📚":"book","💰":"coins","📈":"chart","🩺":"pulse","✅":"checkc","✓":"check","📅":"calendar","👥":"users","👤":"user","🔌":"plug","📧":"mail","✉":"mail","📷":"camera","📎":"clip","📄":"file","📝":"file","📨":"send","💳":"card","💵":"cash","🌍":"globe","↩":"undo","🧪":"flask","📥":"inbox","📤":"upload","➕":"plus","⚠":"alert","⛔":"xc","ℹ":"info","✎":"pencil","✍":"pencil","⬜":"circle"};
-const EMOJI_DROP=new Set(["🎉","👋"]);
-const EMO_RE=/(?:⋯|✓|✎|\p{Extended_Pictographic}️?)/gu;
-function ico(name,cls=""){return `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name]}</svg>`}
-function polish(root){
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hits=[];
-  while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!p||p.closest("script,style,textarea,input,option,title"))continue;EMO_RE.lastIndex=0;if(EMO_RE.test(n.nodeValue))hits.push(n)}
-  for(const n of hits){const s=n.nodeValue,frag=document.createDocumentFragment();let last=0;
-    for(const m of s.matchAll(EMO_RE)){const key=m[0].replace(/️/g,"");
-      if(!EMOJI_ICON[key]&&!EMOJI_DROP.has(key))continue;
-      frag.append(s.slice(last,m.index));last=m.index+m[0].length;
-      if(EMOJI_DROP.has(key)){if(s[last]===" ")last++;continue}
-      const t=document.createElement("template");t.innerHTML=ico(EMOJI_ICON[key],key==="⋯"?"fill":"");frag.append(t.content)}
-    frag.append(s.slice(last));n.replaceWith(frag)}
+/* ===== תקשורת עם השרת ===== */
+class ApiError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
+async function api(path, {method = 'GET', body, form, raw} = {}) {
+  const opt = {method, credentials: 'same-origin', headers: {'X-Requested-With': 'cpa'}};
+  if (form) opt.body = form;
+  else if (body !== undefined) { opt.body = JSON.stringify(body); opt.headers['Content-Type'] = 'application/json'; }
+  const r = await fetch(path, opt);
+  if (raw) { if (!r.ok) throw new ApiError('הקובץ לא נטען', r.status); return r; }
+  if (r.status === 204) return null;
+  let data = null; try { data = await r.json(); } catch (e) { data = null; }
+  if (!r.ok) {
+    if (r.status === 401 && !path.startsWith('/api/v1/auth/')) { S.user = null; location.hash = ''; boot(); }
+    const d = data && data.detail;
+    throw new ApiError(typeof d === 'string' ? d : Array.isArray(d) ? d.map(x => x.msg).join('; ') : 'שגיאה ' + r.status, r.status);
+  }
+  return data;
 }
-let polishing=false;
-new MutationObserver(()=>{if(polishing)return;polishing=true;requestAnimationFrame(()=>{polish(document.body);polishing=false})}).observe(document.body,{childList:true,subtree:true});
-polish(document.body);
 
-async function demoBanner(){try{const h=await fetch("/api/v1/health").then(r=>r.json());if(!h.demo)return;S.demo=true;
-  const b=document.createElement("div");b.className="demo-bar";
-  b.innerHTML="🧪 <b>מצב הדגמה</b> <span>נתונים בדויים, צפייה בלבד</span>";document.body.prepend(b)}catch(e){}}
-(async()=>{drawNav();await demoBanner();await loadBiz();go("home")})();
+/* ===== מצב ===== */
+const S = {state: null, me: null, user: null, rules: null, counts: {}, queue: [], sel: null, demo: false};
+const root = $('#root');
+let undoFn = null, tt;
+function toast(msg, undo) {
+  $('#tmsg').textContent = msg; undoFn = undo || null; $('#tundo').classList.toggle('hidden', !undo);
+  const t = $('#toast'); t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 5000);
+}
+$('#tundo').addEventListener('click', async () => { const f = undoFn; undoFn = null; $('#toast').classList.remove('show'); if (f) { await f(); render(); } });
+function fail(e) { toast(e.message || 'שגיאה'); }
+function modal(html, onSubmit) {
+  const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  const f = m.querySelector('form');
+  if (f && onSubmit) f.addEventListener('submit', async e => {
+    e.preventDefault(); const btn = f.querySelector('[type=submit]'); if (btn) btn.disabled = true;
+    try { await onSubmit(Object.fromEntries(new FormData(f)), m, close); } catch (er) { const x = m.querySelector('.err'); if (x) x.textContent = er.message; else fail(er); }
+    finally { if (btn) btn.disabled = false; }
+  });
+  const first = m.querySelector('input,select,textarea,button'); if (first) first.focus();
+  return m;
+}
+function copyBox(url) { return `<div class="copy"><input class="in" readonly value="${esc(url)}" aria-label="קישור"><button class="btn" type="button" data-copy="${esc(url)}">העתק</button></div>`; }
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]'); if (!c) return;
+  navigator.clipboard?.writeText(c.dataset.copy).then(() => toast('הועתק'), () => toast('סמנו את הקישור והעתיקו ידנית'));
+});
+
+/* ===== אתחול וניתוב ===== */
+async function boot() {
+  try { S.state = await api('/api/v1/auth/state'); } catch (e) { root.innerHTML = `<div class="empty"><div><b>המערכת לא זמינה</b>${esc(e.message)}</div></div>`; return; }
+  S.demo = S.state.demo;
+  const h = location.hash;
+  if (h.startsWith('#invite=')) return viewInvite(h.slice(8));
+  if (S.state.setup_needed) return viewSetup();
+  if (!S.state.user && !S.demo) return viewLogin();
+  try { S.me = await api('/api/v1/me'); } catch (e) { return viewLogin(); }
+  S.user = S.me.user;
+  if (!S.rules) api('/api/v1/rules').then(r => S.rules = r).catch(() => {});
+  render();
+}
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#invite=')) return boot(); if (S.me) render(); });
+function route() { const h = (location.hash || '').slice(1); const [name, ...rest] = h.split('/'); return {name, rest}; }
+function isClient() { return S.me && S.me.role === 'client'; }
+async function render() {
+  if (!S.me) return boot();
+  if (isClient()) return renderClient();
+  return renderOffice();
+}
+
+/* ===== מסכי כניסה ===== */
+function authShell(inner) {
+  root.innerHTML = `<div class="auth"><div class="l"><div class="brand" style="padding:0">${LOGO}<span>קבלה</span></div>${inner}</div>
+  <div class="r"><svg class="art" viewBox="0 0 380 300" aria-hidden="true"><rect x="60" y="20" width="220" height="270" rx="6" fill="#1b1f24"/><rect x="84" y="50" width="120" height="14" rx="3" fill="#eef0f2"/><rect x="84" y="74" width="80" height="8" rx="3" fill="#5b6470"/>${[0,1,2,3].map(i => `<rect x="84" y="${112 + i * 24}" width="${150 - i * 18}" height="8" rx="3" fill="#3a4048"/><rect x="${250 - 40}" y="${112 + i * 24}" width="40" height="8" rx="3" fill="#3a4048"/>`).join('')}<rect x="84" y="226" width="172" height="2" fill="#eef0f2"/><rect x="84" y="240" width="60" height="12" rx="3" fill="#eef0f2"/><rect x="200" y="240" width="56" height="12" rx="3" fill="#eef0f2"/><circle cx="300" cy="230" r="44" fill="#00a862"/><path d="M280 230l14 14 26-30" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>מסמכים נכנסים לבד. רק החריגים מגיעים אליכם.</h2><p>קבלה קוראת חשבוניות, מתאימה אותן לבנק ומכינה טיוטת דוח מע״מ. כל הכרעת מס נעשית לפי כלל עם מקור, ואדם מורשה מאשר לפני הגשה.</p></div></div>`;
+}
+function bindAuthForm(handler) {
+  const f = $('form', root);
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('[type=submit]', f); b.disabled = true; $('.err', f).textContent = '';
+    try { await handler(Object.fromEntries(new FormData(f))); location.hash = ''; S.me = null; await boot(); }
+    catch (er) { $('.err', f).textContent = er.message; } finally { b.disabled = false; }
+  });
+  const first = $('input', f); if (first) first.focus();
+}
+function viewLogin() {
+  authShell(`<div><h1>כניסה</h1><p class="mute">למשרד ולאפליקציית הלקוח</p></div>
+  <form class="form" novalidate><div class="f"><label for="l-e">מייל</label><input id="l-e" name="email" type="email" autocomplete="username" required dir="ltr"></div>
+  <div class="f"><label for="l-p">סיסמה</label><input id="l-p" name="password" type="password" autocomplete="current-password" required dir="ltr"></div>
+  <div class="err" role="alert"></div><button class="btn pri" type="submit">כניסה</button>
+  <p class="mute small">אין לכם משתמש? מנהל המשרד שולח קישור הזמנה.</p></form>`);
+  bindAuthForm(v => api('/api/v1/auth/login', {method: 'POST', body: v}));
+}
+function viewSetup() {
+  authShell(`<div><h1>הקמת המשרד</h1><p class="mute">המשתמש הראשון הוא מנהל המשרד. קוד ההקמה מוגדר בשרת (CPA_AI_SETUP_CODE).</p></div>
+  ${S.state.setup_code_configured ? '' : '<div class="flag warning">לא הוגדר קוד הקמה בשרת. הגדירו CPA_AI_SETUP_CODE ופרסו מחדש.</div>'}
+  <form class="form" novalidate><div class="f"><label for="s-c">קוד הקמה</label><input id="s-c" name="code" required dir="ltr" autocomplete="off"></div>
+  <div class="f"><label for="s-n">שם מלא</label><input id="s-n" name="name" required autocomplete="name"></div>
+  <div class="f"><label for="s-e">מייל</label><input id="s-e" name="email" type="email" required dir="ltr" autocomplete="username"></div>
+  <div class="f"><label for="s-p">סיסמה (8 תווים לפחות)</label><input id="s-p" name="password" type="password" minlength="8" required dir="ltr" autocomplete="new-password"></div>
+  <div class="fg"><div class="f"><label for="s-lt">רישיון (לחתימה על דוחות)</label><select id="s-lt" name="license_type"><option value="">ללא</option><option value="cpa">רו״ח</option><option value="tax_advisor">יועץ מס</option><option value="lawyer">עו״ד</option></select></div>
+  <div class="f"><label for="s-ln">מספר רישיון</label><input id="s-ln" name="license_number" dir="ltr"></div></div>
+  <div class="err" role="alert"></div><button class="btn pri" type="submit">הקמה וכניסה</button></form>`);
+  bindAuthForm(v => { if (!v.license_type) { delete v.license_type; delete v.license_number; } return api('/api/v1/auth/setup', {method: 'POST', body: v}); });
+}
+async function viewInvite(token) {
+  let inv;
+  try { inv = await api('/api/v1/auth/invite/' + encodeURIComponent(token)); }
+  catch (e) { authShell(`<div><h1>ההזמנה לא בתוקף</h1><p class="mute">${esc(e.message)}</p></div><a class="btn" href="#">לכניסה</a>`); return; }
+  const forWhat = inv.role === 'client' ? `לאפליקציה של ${esc(inv.business_name || 'העסק')}` : 'לצוות המשרד';
+  authShell(`<div><h1>הצטרפות ${forWhat}</h1><p class="mute">בוחרים סיסמה ונכנסים. הקישור חד-פעמי.</p></div>
+  <form class="form" novalidate><div class="f"><label for="i-n">שם מלא</label><input id="i-n" name="name" required value="${esc(inv.name || '')}" autocomplete="name"></div>
+  <div class="f"><label for="i-e">מייל</label><input id="i-e" name="email" type="email" required dir="ltr" value="${esc(inv.email || '')}" autocomplete="username"></div>
+  <div class="f"><label for="i-p">סיסמה (8 תווים לפחות)</label><input id="i-p" name="password" type="password" minlength="8" required dir="ltr" autocomplete="new-password"></div>
+  <div class="err" role="alert"></div><button class="btn pri" type="submit">הצטרפות</button></form>`);
+  bindAuthForm(v => api('/api/v1/auth/invite/' + encodeURIComponent(token), {method: 'POST', body: v}));
+}
+async function logout() { try { await api('/api/v1/auth/logout', {method: 'POST'}); } catch (e) {} S.me = S.user = null; location.hash = ''; boot(); }
+
+/* ===== סביבת המשרד ===== */
+async function refreshCounts() { try { S.counts = await api('/api/v1/workspace/counts'); } catch (e) {} paintBadges(); }
+function paintBadges() {
+  const q = $('#bq'), i = $('#bi');
+  if (q) { q.textContent = S.counts.queue || ''; q.classList.toggle('hidden', !S.counts.queue); }
+  if (i) { i.textContent = S.counts.waiting_on_accountant || ''; i.classList.toggle('hidden', !S.counts.waiting_on_accountant); }
+}
+function officeShell() {
+  if ($('#office')) return;
+  const me = S.me, name = (S.user && S.user.name) || me.name || 'משתמש';
+  root.innerHTML = `<div class="app" id="office"><aside class="side" aria-label="ניווט">
+    <div class="brand">${LOGO}<span>קבלה</span></div>
+    <a class="nav" href="#board" data-r="board">${ic('board')}לוח לקוחות</a>
+    <a class="nav" href="#queue" data-r="queue">${ic('queue')}תור חריגים<b id="bq" class="hidden"></b></a>
+    <a class="nav" href="#inbox" data-r="inbox">${ic('inbox')}פניות<b id="bi" class="hidden"></b></a>
+    ${me.is_admin ? `<a class="nav" href="#team" data-r="team">${ic('team')}צוות</a>` : ''}
+    <a class="nav" href="#account" data-r="account">${ic('user')}החשבון שלי</a>
+    <div class="who"><b>${esc(name)}</b><div class="mute">${esc(ROLE[me.role] || '')}${S.user && S.user.license_type ? ' · ' + LICENSE[S.user.license_type] : ''}</div></div>
+  </aside><div class="main">${S.demo ? '<div class="banner">מצב הדגמה: נתונים לדוגמה, צפייה בלבד. שינויים לא נשמרים.</div>' : ''}
+  <header class="top"><div class="crumbs" id="crumbs"></div><div class="grow"></div><button class="btn pri sm" id="newClient">${ic('plus', 16)} לקוח חדש</button></header>
+  <main id="view" aria-live="polite"></main></div></div>`;
+  $('#newClient').addEventListener('click', newClientModal);
+  if (!me.can_sign) $('#newClient').classList.add('hidden');
+}
+function crumbs(t) { const c = $('#crumbs'); if (c) c.textContent = t; }
+async function renderOffice() {
+  officeShell();
+  const r = route(), name = r.name || 'board';
+  document.querySelectorAll('.nav').forEach(n => n.classList.toggle('on', n.dataset.r === name || (name === 'c' && n.dataset.r === 'board')));
+  const V = $('#view');
+  V.innerHTML = '<div class="loading"><span class="spin"></span></div>';
+  refreshCounts();
+  try {
+    if (name === 'queue') await vQueue(V);
+    else if (name === 'c') await vClientFile(V, +r.rest[0], r.rest[1] || 'overview', r.rest[2]);
+    else if (name === 'inbox') await vInbox(V);
+    else if (name === 'team' && S.me.is_admin) await vTeam(V);
+    else if (name === 'account') await vAccount(V);
+    else await vBoard(V);
+  } catch (e) { V.innerHTML = `<div class="empty"><div><b>לא הצלחנו לטעון</b>${esc(e.message)}</div></div>`; }
+}
+
+/* --- לוח לקוחות --- */
+const STAGES = [['collecting', 'איסוף', 'var(--mute)'], ['review', 'בבדיקה', 'var(--warn)'], ['ready', 'מוכן', 'var(--acc)'], ['submitted', 'דווח', 'var(--ink)']];
+const stagePill = s => `<span class="pill ${{collecting: '', review: 'p-rev', ready: 'p-ok', submitted: 'p-ink'}[s]}">${esc({collecting: 'איסוף', review: 'בבדיקה', ready: 'מוכן', submitted: 'דווח'}[s])}</span>`;
+function dueText(d) { if (!d) return '—'; if (d.status === 'submitted') return 'הוגש'; return d.days_left < 0 ? `<span style="color:var(--bad)">באיחור ${-d.days_left} ימים</span>` : `עוד ${d.days_left} ימים`; }
+async function vBoard(V) {
+  crumbs('לוח לקוחות');
+  const b = await api('/api/v1/workspace/board'), all = b.businesses;
+  if (!all.length) {
+    V.innerHTML = `<div class="wrap"><div class="empty"><div><b>אין עדיין לקוחות</b>פותחים תיק לקוח ראשון, שולחים לו קישור לאפליקציה, ומסמכים מתחילים להגיע.<br><br>${S.me.can_sign ? '<button class="btn pri" id="first">פתיחת לקוח ראשון</button>' : ''}</div></div></div>`;
+    const f = $('#first'); if (f) f.addEventListener('click', newClientModal); return;
+  }
+  const sm = b.summary;
+  V.innerHTML = `<div class="wrap"><div class="hd"><div class="t"><h1>${sm.ready} מתוך ${sm.businesses} לקוחות מוכנים לדיווח</h1><p>לפי תקופת הדיווח האחרונה שנסגרה. המע״מ הצפוי הוא לתקופה הפתוחה.</p></div></div>
+  <div class="kpis"><div class="kpi"><small>מסמכים בתור שלך</small><strong>${sm.pending}</strong></div><div class="kpi"><small>חיובים בלי מסמך</small><strong>${sm.bank_open}</strong></div>
+  <div class="kpi"><small>פניות שמחכות לך</small><strong>${sm.waiting_on_accountant}</strong></div><div class="kpi"><small>לקוחות</small><strong>${sm.businesses}</strong></div></div>
+  <div class="pipe">${STAGES.map(([k, l, c]) => { const xs = all.filter(x => x.stage === k); return `<section class="stage" aria-label="${l}"><header><span>${l}</span><b>${xs.length}</b></header><div class="bar"><i style="width:${xs.length / all.length * 100}%;background:${c}"></i></div><div class="chips">${xs.map(x => `<a class="chip" href="#c/${x.id}">${esc(x.name.split(' — ')[0].split(' – ')[0])}</a>`).join('')}</div></section>`; }).join('')}</div>
+  <div class="scroll"><table><thead><tr><th>לקוח</th><th>שלב</th><th class="n">לבדיקה</th><th class="n">חיובים פתוחים</th><th class="hide-s">אוטומטי</th><th class="n">מע״מ צפוי</th><th class="hide-s">דוח אחרון</th><th class="hide-s">פעילות</th></tr></thead><tbody>
+  ${all.map(x => `<tr class="click" tabindex="0" data-href="#c/${x.id}"><td><b>${esc(x.name)}</b><div class="mute small">${esc(x.owner_name || '')}${x.tags ? ' · ' + esc(x.tags) : ''}</div></td><td>${stagePill(x.stage)}</td><td class="n num">${x.pending || '–'}</td><td class="n num">${x.bank_open || '–'}</td>
+  <td class="hide-s">${x.auto_rate == null ? '<span class="mute">—</span>' : `<div class="prog"><span><i style="width:${Math.round(x.auto_rate * 100)}%"></i></span>${Math.round(x.auto_rate * 100)}%</div>`}</td>
+  <td class="n num">${ils0(x.estimate.vat_payable)}</td><td class="hide-s small">${esc(x.deadline.period_label)}<div class="mute">${dueText(x.deadline)}</div></td><td class="mute hide-s small">${ago(x.last_activity)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+document.addEventListener('click', e => { const tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a,button,select,input')) location.hash = tr.dataset.href; });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-href]')) location.hash = e.target.dataset.href; });
+
+function newClientModal() {
+  modal(`<h2>לקוח חדש</h2><form class="form" novalidate>
+  <div class="f"><label for="n-n">שם העסק</label><input id="n-n" name="name" required></div>
+  <div class="fg"><div class="f"><label for="n-v">מספר עוסק / ח.פ</label><input id="n-v" name="vat_id" required inputmode="numeric" dir="ltr" maxlength="9"></div>
+  <div class="f"><label for="n-o">שם הבעלים</label><input id="n-o" name="owner_name" required></div>
+  <div class="f"><label for="n-fr">תדירות דיווח מע״מ</label><select id="n-fr" name="vat_frequency"><option value="bimonthly">דו-חודשי</option><option value="monthly">חודשי</option></select></div>
+  <div class="f"><label for="n-a">שיעור מקדמות (%)</label><input id="n-a" name="advance_rate_percent" type="number" step="0.1" min="0" max="100" value="0" dir="ltr"></div></div>
+  <label class="check"><input type="checkbox" name="llm_consent"> הלקוח הסכים שמסמכים יישלחו לקריאה בבינה מלאכותית (אפשר לשנות אחר כך)</label>
+  <div class="err" role="alert"></div><div class="acts"><button class="btn pri" type="submit">פתיחת תיק</button><button class="btn ghost" type="button" data-close>ביטול</button></div></form>`,
+  async (v, m, close) => {
+    const b = await api('/api/v1/businesses', {method: 'POST', body: {...v, advance_rate_percent: +v.advance_rate_percent || 0, llm_consent: !!v.llm_consent}});
+    close(); location.hash = `#c/${b.id}/settings`; toast('התיק נפתח. עכשיו שולחים ללקוח קישור לאפליקציה');
+  });
+}
+
+/* --- תור חריגים --- */
+const DEC = d => d.decision || {}, EX = d => d.extracted || {};
+const docTitle = d => EX(d).vendor_name || EX(d).customer_name || 'מסמך ללא שם ספק';
+const docTotal = d => { const x = DEC(d).total_amount ?? EX(d).total_amount; return EX(d).currency && EX(d).currency !== 'ILS' ? `${EX(d).currency} ${Number(x || 0).toFixed(2)}` : ils(x); };
+const firstFinding = d => { const f = (DEC(d).findings || []).find(x => x.severity !== 'info'); return f ? f.message.split(/[—:(]/)[0] : 'לאישור'; };
+async function vQueue(V) {
+  crumbs('תור חריגים');
+  S.queue = await api('/api/v1/workspace/queue');
+  const q = S.queue;
+  if (!q.length) { V.innerHTML = `<div class="wrap"><div class="empty"><div><b>התור ריק</b>כל המסמכים בכל התיקים נבדקו.</div></div></div>`; return; }
+  if (!q.find(d => d.id === S.sel)) S.sel = q[0].id;
+  const byBiz = {}; q.forEach(d => (byBiz[d.business_name] = byBiz[d.business_name] || []).push(d));
+  const ready = q.filter(d => d.bulk_ready);
+  V.innerHTML = `<div class="hd"><div class="t"><h1>${q.length} מסמכים מחכים להחלטה שלך</h1><p>${Object.keys(byBiz).length} לקוחות · שגיאות קודם, אחר כך אזהרות. קיצורים: J/K מעבר, A אישור.</p></div>
+  ${ready.length ? `<button class="btn" id="bulk">אישור ${ready.length} בטוחים</button>` : ''}</div>
+  <div class="q"><nav class="ql" aria-label="רשימת מסמכים">${Object.entries(byBiz).map(([b, ds]) => `<h4>${esc(b)} · ${ds.length}</h4>` + ds.map(d => `<button class="qi ${d.id === S.sel ? 'on' : ''}" data-id="${d.id}"><div class="r1"><span>${esc(docTitle(d))}</span><span class="num">${docTotal(d)}</span></div><div class="r2"><span style="color:${d.severity === 'error' ? 'var(--bad)' : 'var(--warn)'}">${esc(firstFinding(d))}</span><span>${fd(EX(d).doc_date)}</span></div></button>`).join('')).join('')}</nav>
+  <div class="prev" id="prev"></div><div class="qp" id="qp"></div></div>`;
+  V.querySelectorAll('.qi').forEach(b => b.addEventListener('click', () => { S.sel = +b.dataset.id; V.querySelectorAll('.qi').forEach(x => x.classList.toggle('on', x === b)); paintDoc(); }));
+  const bulk = $('#bulk'); if (bulk) bulk.addEventListener('click', async () => {
+    const ids = [...new Set(ready.map(d => d.business_id))]; let n = 0;
+    try { for (const id of ids) { const r = await api(`/api/v1/businesses/${id}/documents/bulk-confirm?reviewer=${encodeURIComponent(S.me.name || 'reviewer')}`, {method: 'POST'}); n += (r.confirmed || []).length; } toast(`${n} מסמכים אושרו`); render(); } catch (e) { fail(e); }
+  });
+  paintDoc();
+}
+function paper(d) {
+  const x = EX(d), dc = DEC(d), low = (dc.confidence ?? 1) < .85;
+  return `<div class="paper">${(dc.findings || []).some(f => f.severity === 'error') ? '<span class="stamp">חסום</span>' : ''}
+  <div class="co">${esc(docTitle(d))}</div><div class="meta">עוסק <span class="num">${esc(x.vendor_id || x.customer_id || '—')}</span>${low ? ' · <span style="color:var(--warn)">קריאה לא ודאית</span>' : ''}</div>
+  <div class="doct"><span>${esc(DOC_TYPES[x.doc_type] || x.doc_type || '')} ${esc(x.doc_number || '')}</span><span>${fd(x.doc_date)}</span></div>
+  ${(x.line_items || []).slice(0, 6).map(l => `<div class="ln"><span>${esc(l)}</span></div>`).join('')}
+  <div class="ln mute"><span>לפני מע״מ</span><span class="num">${x.pre_vat_amount ?? '—'}</span></div><div class="ln mute"><span>מע״מ</span><span class="num">${x.vat_amount ?? '—'}</span></div>
+  <div class="ln tot"><span>סה״כ</span><span class="num">${docTotal(d)}</span></div>
+  <div class="ln mute small" style="margin-top:10px"><span>מספר הקצאה</span><span class="num">${esc(x.allocation_number || '—')}</span></div>
+  <div class="mute small" style="margin-top:6px">התקבל: ${esc(SOURCE[d.source] || d.source || '')}${d.attachment_name ? ' · ' + esc(d.attachment_name) : ''}</div></div>`;
+}
+let blobUrl = null;
+async function showFile(d, el) {
+  if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+  if (!d.attachment_name) { el.innerHTML = paper(d) + '<p class="mute small">אין קובץ מקור: המסמך הוזן כטקסט. מוצגים השדות שנקראו.</p>'; return; }
+  el.innerHTML = '<div class="loading"><span class="spin"></span></div>';
+  try {
+    const r = await api(`/api/v1/documents/${d.id}/file`, {raw: true}); const type = r.headers.get('content-type') || '';
+    const b = await r.blob(); blobUrl = URL.createObjectURL(b);
+    if (type.startsWith('image/')) el.innerHTML = `<img src="${blobUrl}" alt="${esc(d.attachment_name)}">`;
+    else if (type.includes('pdf')) el.innerHTML = `<iframe src="${blobUrl}" title="${esc(d.attachment_name)}"></iframe>`;
+    else el.innerHTML = paper(d);
+    el.insertAdjacentHTML('beforeend', `<a class="btn sm" href="${blobUrl}" target="_blank" rel="noopener">פתיחה בחלון</a>`);
+  } catch (e) { el.innerHTML = paper(d) + `<p class="mute small">${esc(e.message)}</p>`; }
+}
+function catOptions(cur) { return (S.rules ? S.rules.categories : []).map(c => `<option value="${esc(c.key)}" ${c.key === cur ? 'selected' : ''}>${esc(c.label)}</option>`).join(''); }
+function docPanel(d) {
+  const x = EX(d), dc = DEC(d), exp = d.direction === 'expense';
+  const fl = (k, l, t = 'text', w = '') => `<div class="f ${w}"><label for="e-${k}">${l}</label><input id="e-${k}" name="${k}" type="${t}" value="${esc(x[k] ?? '')}" ${t === 'number' ? 'step="0.01" inputmode="decimal" dir="ltr"' : ''}></div>`;
+  const rules = (dc.applied_rules || []).map(r => `${esc(r.source || r.rule)}${r.verified === false ? ' (לא אומת)' : ''}`).join(' · ');
+  return `<div><div class="mute small" style="margin-bottom:6px"><a href="#c/${d.business_id}/docs">${esc(d.business_name || '')}</a></div>${(dc.findings || []).map(f => `<div class="flag ${esc(f.severity)}">${f.severity === 'error' ? '⛔' : '•'} ${esc(f.message)}</div>`).join('') || '<div class="flag info">אין ממצאים</div>'}</div>
+  ${exp ? `<form id="ef" class="fg">${fl('vendor_name', 'ספק', 'text', 'wide')}${fl('vendor_id', 'מספר עוסק')}
+  <div class="f"><label for="e-doc_type">סוג מסמך</label><select id="e-doc_type" name="doc_type">${Object.entries(DOC_TYPES).map(([k, v]) => `<option value="${k}" ${k === x.doc_type ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+  ${fl('doc_number', 'מספר מסמך')}${fl('doc_date', 'תאריך', 'date')}${fl('pre_vat_amount', 'לפני מע״מ', 'number')}${fl('vat_amount', 'מע״מ', 'number')}${fl('total_amount', 'סה״כ', 'number')}${fl('allocation_number', 'מספר הקצאה')}
+  <div class="f"><label for="e-currency">מטבע</label><select id="e-currency" name="currency">${['ILS', 'USD', 'EUR', 'GBP'].map(c => `<option ${c === (x.currency || 'ILS') ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+  <div class="f wide"><label for="e-cat">קטגוריה</label><select id="e-cat" name="category"><option value="">לפי המנוע (${esc(dc.category_label || '')})</option>${catOptions('')}</select></div></form>` : '<p class="mute small">מסמך הכנסה: מאשרים או דוחים.</p>'}
+  <div class="calc"><div><span>מע״מ לניכוי</span><b class="num">${ils(dc.deductible_vat)}</b></div><div><span>הוצאה מוכרת</span><b class="num">${ils(dc.recognized_expense)}</b></div>${rules ? `<small>מקור: ${rules}</small>` : ''}</div>
+  <div class="acts"><button class="btn pri" id="ap">אישור</button><button class="btn" id="ask">שאלה ללקוח</button><button class="btn ghost bad" id="rej">דחייה</button></div>`;
+}
+function readCorrections(d) {
+  const f = $('#ef'); if (!f) return {};
+  const v = Object.fromEntries(new FormData(f)), x = EX(d), out = {...x};
+  let changed = false;
+  for (const k of ['vendor_name', 'vendor_id', 'doc_type', 'doc_number', 'doc_date', 'allocation_number', 'currency']) { const nv = v[k] || null; if ((x[k] ?? null) !== nv) { out[k] = nv; changed = true; } }
+  for (const k of ['pre_vat_amount', 'vat_amount', 'total_amount']) { const nv = v[k] === '' ? null : +v[k]; if ((x[k] ?? null) !== nv) { out[k] = nv; changed = true; } }
+  if (!out.doc_type) out.doc_type = 'unknown';
+  if (!out.currency) out.currency = 'ILS';
+  return {corrections: changed ? out : null, category_override: v.category || null};
+}
+async function act(d, action) {
+  const body = {action, reviewer: S.me.name || 'reviewer', ...(action === 'confirm' ? readCorrections(d) : {})};
+  await api(`/api/v1/documents/${d.id}/review`, {method: 'POST', body});
+  toast(action === 'confirm' ? `${docTitle(d)} אושר` : `${docTitle(d)} נדחה`, async () => { try { await api(`/api/v1/documents/${d.id}/reopen`, {method: 'POST'}); } catch (e) { fail(e); } });
+  const i = S.queue.findIndex(x => x.id === d.id), nx = S.queue[i + 1] || S.queue[i - 1]; S.sel = nx ? nx.id : null;
+  render();
+}
+function askModal(bizId, docId, title) {
+  modal(`<h2>שאלה ללקוח</h2><form class="form" novalidate><div class="f"><label for="a-t">נושא</label><input id="a-t" name="title" required value="${esc(title || '')}"></div>
+  <div class="f"><label for="a-b">מה לשאול</label><textarea id="a-b" name="body" required></textarea></div><div class="err"></div>
+  <div class="acts"><button class="btn pri" type="submit">שליחה</button><button class="btn ghost" type="button" data-close>ביטול</button></div></form>`,
+  async (v, m, close) => { await api(`/api/v1/businesses/${bizId}/threads`, {method: 'POST', body: {kind: docId ? 'question' : 'task', title: v.title, body: v.body, document_id: docId || null}}); close(); toast('השאלה נשלחה ללקוח'); });
+}
+function paintDoc() {
+  const d = S.queue.find(x => x.id === S.sel); if (!d) return;
+  showFile(d, $('#prev'));
+  $('#qp').innerHTML = docPanel(d);
+  $('#ap').addEventListener('click', () => act(d, 'confirm').catch(fail));
+  $('#rej').addEventListener('click', () => act(d, 'reject').catch(fail));
+  $('#ask').addEventListener('click', () => askModal(d.business_id, d.id, `שאלה על ${docTitle(d)}`));
+}
+document.addEventListener('keydown', e => {
+  if (route().name !== 'queue' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || $('.modal')) return;
+  const q = S.queue, i = q.findIndex(d => d.id === S.sel);
+  if ((e.key === 'j' || e.key === 'ArrowDown') && q[i + 1]) { S.sel = q[i + 1].id; e.preventDefault(); render(); }
+  else if ((e.key === 'k' || e.key === 'ArrowUp') && q[i - 1]) { S.sel = q[i - 1].id; e.preventDefault(); render(); }
+  else if (e.key === 'a' && q[i]) act(q[i], 'confirm').catch(fail);
+});
+
+/* --- תיק לקוח --- */
+const TABS = [['overview', 'סקירה'], ['docs', 'מסמכים'], ['bank', 'בנק'], ['reports', 'דוחות'], ['threads', 'פניות'], ['insights', 'ניתוחים'], ['rules', 'כללי ספקים'], ['settings', 'הגדרות ולקוח']];
+async function vClientFile(V, bid, tab, sub) {
+  const biz = await api(`/api/v1/businesses/${bid}`);
+  crumbs(biz.name);
+  V.innerHTML = `<div class="wrap"><div class="hd"><div class="t"><h1>${esc(biz.name)}</h1><p>${esc(biz.owner_name)} · עוסק <span class="num">${esc(biz.vat_id)}</span> · ${biz.vat_frequency === 'monthly' ? 'דיווח חודשי' : 'דיווח דו-חודשי'}</p></div>
+  <button class="btn" id="askc">שאלה ללקוח</button></div>
+  <nav class="tabs" aria-label="תיק לקוח">${TABS.map(([k, l]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#c/${bid}/${k}">${l}</a>`).join('')}</nav><div id="tabv"><div class="loading"><span class="spin"></span></div></div></div>`;
+  $('#askc').addEventListener('click', () => askModal(bid, null, ''));
+  const T = $('#tabv');
+  const fn = {overview: tOverview, docs: tDocs, bank: tBank, reports: tReports, threads: tThreads, insights: tInsights, rules: tRules, settings: tSettings}[tab] || tOverview;
+  await fn(T, biz, sub);
+}
+async function tOverview(T, biz) {
+  const [h, est] = await Promise.all([api(`/api/v1/businesses/${biz.id}/home`), api(`/api/v1/businesses/${biz.id}/period-estimate`)]);
+  const viewMap = {docs: 'docs', reports: 'reports', bank: 'bank', threads: 'threads', more: 'insights'};
+  const tasks = h.tasks.filter(t => t.audience !== 'client');
+  T.innerHTML = `<div class="grid2"><div class="card"><h3>משימות</h3><div class="list">${tasks.length ? tasks.map(t => `<div class="row"><div><b>${esc(t.title)}</b><div class="mute small">${esc(t.detail || '')}</div></div>${t.cta ? `<a class="btn sm" href="#c/${biz.id}/${viewMap[t.cta.view] || 'overview'}">${esc(t.cta.label)}</a>` : ''}</div>`).join('') : '<p class="mute">אין משימות פתוחות.</p>'}</div></div>
+  <div><div class="card" style="margin-bottom:16px"><h3>מע״מ צפוי · ${esc(est.period_label)}</h3><div class="big">${ils0(est.vat_payable)}</div><p class="mute small">לפי ${est.counted} מסמכים מאושרים. ${est.pending ? est.pending + ' ממתינים לבדיקה ולא נכללו.' : ''} עוד ${est.days_to_end} ימים לסוף התקופה.</p></div>
+  <div class="kpis" style="margin:0"><div class="kpi"><small>הכנסות השנה</small><strong class="num">${ils0(h.year.income)}</strong></div><div class="kpi"><small>הוצאות השנה</small><strong class="num">${ils0(h.year.expenses)}</strong></div><div class="kpi"><small>רווח השנה</small><strong class="num">${ils0(h.year.profit)}</strong></div></div></div></div>`;
+}
+const STATUS = {pending_review: ['p-rev', 'לבדיקה'], confirmed: ['p-ok', 'מאושר'], rejected: ['', 'נדחה']};
+async function tDocs(T, biz) {
+  T.innerHTML = `<div class="hd" style="margin-bottom:12px"><div class="t"><input class="in" id="dq" type="search" placeholder="חיפוש ספק, מספר, סכום" aria-label="חיפוש"></div>
+  <select class="in" id="dst" style="width:auto" aria-label="סינון"><option value="">כל המסמכים</option><option value="pending_review">לבדיקה</option><option value="confirmed">מאושרים</option><option value="rejected">נדחו</option></select>
+  <button class="btn" id="inc">הכנסה ידנית</button></div>
+  <label class="drop" id="drop" style="display:block;margin-bottom:16px">גוררים לכאן חשבוניות (PDF, תמונה, ‎.eml) או לוחצים לבחירה<input type="file" multiple accept="image/*,application/pdf,.eml,.txt"></label><div id="dl"></div>`;
+  const load = async () => {
+    const q = $('#dq').value.trim(), st = $('#dst').value;
+    const docs = await api(`/api/v1/businesses/${biz.id}/documents?limit=200${q ? '&q=' + encodeURIComponent(q) : ''}${st ? '&status=' + st : ''}`);
+    $('#dl').innerHTML = docs.length ? `<div class="scroll"><table><thead><tr><th>תאריך</th><th>ספק / לקוח</th><th>סוג</th><th>קטגוריה</th><th class="n">סה״כ</th><th class="n">מע״מ לניכוי</th><th>מצב</th><th></th></tr></thead><tbody>${docs.map(d => { const [c, l] = STATUS[d.status] || ['', d.status]; return `<tr><td class="num">${fd(EX(d).doc_date)}</td><td><b>${esc(docTitle(d))}</b><div class="mute small">${d.direction === 'income' ? 'הכנסה' : 'הוצאה'} · ${esc(SOURCE[d.source] || '')}</div></td><td class="small">${esc(DOC_TYPES[EX(d).doc_type] || '')}</td><td class="small">${esc(DEC(d).category_label || '—')}</td><td class="n num">${docTotal(d)}</td><td class="n num">${d.direction === 'expense' ? ils(DEC(d).deductible_vat) : '—'}</td><td><span class="pill ${c}">${l}</span></td><td>${d.status === 'pending_review' ? `<a class="btn sm" href="#queue" data-sel="${d.id}">לבדיקה</a>` : d.status === 'confirmed' ? `<button class="btn sm ghost" data-reopen="${d.id}">פתיחה מחדש</button>` : ''}${d.attachment_name ? ` <button class="btn sm ghost" data-file="${d.id}">קובץ</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty"><div><b>אין מסמכים</b>מסמכים מגיעים מהאפליקציה של הלקוח, מהמייל או מהעלאה כאן.</div></div>';
+  };
+  let tm; $('#dq').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(load, 250); });
+  $('#dst').addEventListener('change', load);
+  $('#dl').addEventListener('click', async e => {
+    const s = e.target.closest('[data-sel]'); if (s) S.sel = +s.dataset.sel;
+    const r = e.target.closest('[data-reopen]'); if (r) { try { await api(`/api/v1/documents/${r.dataset.reopen}/reopen`, {method: 'POST'}); toast('המסמך חזר לבדיקה'); load(); } catch (er) { fail(er); } }
+    const f = e.target.closest('[data-file]'); if (f) { try { const res = await api(`/api/v1/documents/${f.dataset.file}/file`, {raw: true}); window.open(URL.createObjectURL(await res.blob()), '_blank'); } catch (er) { fail(er); } }
+  });
+  bindDrop($('#drop'), files => uploadFiles(`/api/v1/businesses/${biz.id}/documents/upload`, files).then(load));
+  $('#inc').addEventListener('click', () => incomeModal(biz, load));
+  await load();
+}
+function bindDrop(el, onFiles) {
+  const inp = $('input', el);
+  inp.addEventListener('change', () => { if (inp.files.length) onFiles([...inp.files]); inp.value = ''; });
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); if (e.dataTransfer.files.length) onFiles([...e.dataTransfer.files]); });
+}
+async function uploadFiles(url, files) {
+  const fd = new FormData(); files.forEach(f => fd.append('files', f));
+  toast('קורא את המסמכים…');
+  try {
+    const r = await api(url, {method: 'POST', form: fd});
+    const n = r.documents.length, rv = r.needs_review.length, dup = r.duplicates.length;
+    toast(`${n} נקלטו${rv ? ` · ${rv} לבדיקה` : ''}${dup ? ` · ${dup} כפולים` : ''}${r.notes && r.notes.length ? ' · ' + r.notes[0] : ''}`);
+    return r;
+  } catch (e) { fail(e); throw e; }
+}
+function incomeModal(biz, done) {
+  modal(`<h2>הכנסה ידנית</h2><form class="form" novalidate><div class="fg">
+  <div class="f"><label for="ic-t">סוג</label><select id="ic-t" name="doc_type"><option value="tax_invoice">חשבונית מס</option><option value="tax_invoice_receipt">חשבונית מס/קבלה</option><option value="receipt">קבלה</option><option value="credit_invoice">חשבונית זיכוי</option></select></div>
+  <div class="f"><label for="ic-n">מספר מסמך</label><input id="ic-n" name="doc_number" dir="ltr"></div>
+  <div class="f wide"><label for="ic-c">לקוח</label><input id="ic-c" name="customer_name"></div>
+  <div class="f"><label for="ic-d">תאריך</label><input id="ic-d" name="doc_date" type="date" required></div>
+  <div class="f"><label for="ic-a">סכום לפני מע״מ</label><input id="ic-a" name="pre_vat_amount" type="number" step="0.01" min="0" required dir="ltr"></div>
+  <div class="f"><label for="ic-w">ניכוי במקור</label><input id="ic-w" name="withholding_tax" type="number" step="0.01" min="0" value="0" dir="ltr"></div>
+  <div class="f"><label for="ic-al">מספר הקצאה</label><input id="ic-al" name="allocation_number" dir="ltr"></div></div>
+  <div class="err"></div><div class="acts"><button class="btn pri" type="submit">שמירה</button><button class="btn ghost" type="button" data-close>ביטול</button></div></form>`,
+  async (v, m, close) => { await api(`/api/v1/businesses/${biz.id}/income`, {method: 'POST', body: {...v, pre_vat_amount: +v.pre_vat_amount, withholding_tax: +v.withholding_tax || 0, doc_number: v.doc_number || null, customer_name: v.customer_name || null, allocation_number: v.allocation_number || null}}); close(); toast('ההכנסה נרשמה'); done(); });
+}
+const ANSWER = {private: 'פרטי, לפי הלקוח', no_invoice: 'הלקוח: אין חשבונית'};
+async function tBank(T, biz) {
+  const u = await api(`/api/v1/businesses/${biz.id}/bank/unmatched`), tx = u.transactions_without_document, np = u.documents_without_payment;
+  T.innerHTML = `<div class="hd" style="margin-bottom:12px"><div class="t"><h2 style="font-size:22px">${tx.length ? tx.length + ' חיובים בלי מסמך' : 'כל החיובים מכוסים'}</h2><p>חיוב בלי מסמך יומיים אחרי שהופיע מפעיל בקשה אוטומטית ללקוח.</p></div>
+  <button class="btn" id="rq" ${tx.length ? '' : 'disabled'}>בקשת קבלות עכשיו</button><label class="btn pri">ייבוא דף בנק / אשראי<input type="file" id="bf" accept=".csv,.xlsx,.xls,.txt" hidden></label></div>
+  ${tx.length ? `<div class="scroll"><table><thead><tr><th>תאריך</th><th>תנועה</th><th class="n">סכום</th><th>מצב</th><th></th></tr></thead><tbody>${tx.map(t => `<tr><td class="num">${fd(t.date)}</td><td>${esc(t.description)}<div class="mute small">${t.account === 'card' ? 'כרטיס אשראי' : 'חשבון בנק'}</div></td><td class="n num">${ils(Math.abs(t.amount))}</td><td>${t.client_answer ? `<span class="pill p-rev">${ANSWER[t.client_answer]}</span>` : '<span class="pill p-bad">חסר מסמך</span>'}</td><td><button class="btn sm ghost" data-ign="${t.id}">פרטי</button></td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${np.length ? `<div class="card" style="margin-top:20px"><h3>מסמכים בלי תשלום בבנק (${np.length})</h3><div class="list">${np.map(d => `<div class="row"><span>${esc(d.vendor || '—')} · ${fd(d.date)}</span><span class="num">${ils(d.total)}</span></div>`).join('')}</div></div>` : ''}`;
+  $('#bf').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const fdt = new FormData(); fdt.append('file', f); try { const r = await api(`/api/v1/businesses/${biz.id}/bank/import`, {method: 'POST', form: fdt}); toast(`יובאו ${r.imported} תנועות${r.auto_matched ? ` · ${r.auto_matched} הותאמו למסמכים` : ''}${r.skipped_duplicates ? ` · ${r.skipped_duplicates} כבר היו` : ''}`); render(); } catch (er) { fail(er); } });
+  $('#rq').addEventListener('click', async () => { try { const r = await api(`/api/v1/businesses/${biz.id}/threads/request-receipts`, {method: 'POST'}); toast(r ? 'נשלחה בקשת קבלות ללקוח' : 'כבר יש בקשה פתוחה לכל החיובים'); } catch (e) { fail(e); } });
+  T.querySelectorAll('[data-ign]').forEach(b => b.addEventListener('click', async () => { try { await api(`/api/v1/bank/${b.dataset.ign}/answer`, {method: 'POST', body: {answer: 'private'}}); toast('סומן כפרטי', () => api(`/api/v1/bank/${b.dataset.ign}/undo-answer`, {method: 'POST'})); render(); } catch (e) { fail(e); } }));
+}
+const KIND = {vat_period: 'דוח מע״מ', income_tax_advance: 'מקדמות מס הכנסה', annual_estimate: 'הערכה שנתית'};
+const REP_ST = {prepared: ['p-rev', 'טיוטה'], approved: ['p-ok', 'אושר'], superseded: ['', 'הוחלף']};
+async function tReports(T, biz, sub) {
+  const reps = await api(`/api/v1/businesses/${biz.id}/reports`);
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+  T.innerHTML = `<div class="vat"><div id="rv">${reps.length ? '' : '<div class="empty"><div><b>עוד לא הוכנו דוחות</b>בוחרים סוג ותקופה ומכינים טיוטה. היא מתעדכנת עד שמאשרים.</div></div>'}</div>
+  <div><div class="card" style="margin-bottom:16px"><h3>הכנת דוח</h3><form id="pf" class="form"><div class="fg"><div class="f wide"><label for="p-k">סוג</label><select id="p-k" name="kind">${Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+  <div class="f"><label for="p-y">שנה</label><input id="p-y" name="year" type="number" value="${y}" dir="ltr"></div><div class="f"><label for="p-m">חודש בתקופה</label><select id="p-m" name="month">${[...Array(12)].map((_, i) => `<option value="${i + 1}" ${i + 1 === (m > 1 ? m - 1 : 12) ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div></div>
+  <button class="btn pri" type="submit">הכנת טיוטה</button></form></div>
+  <div class="card"><h3>דוחות</h3><div class="list">${reps.map(r => { const [c, l] = REP_ST[r.status] || ['', r.status]; return `<div class="row"><a href="#c/${biz.id}/reports/${r.id}">${KIND[r.kind] || r.kind} · ${per(r.period_start, r.period_end)}</a><span><span class="pill ${c}">${r.submitted_at ? 'הוגש' : l}</span></span></div>`; }).join('') || '<p class="mute">אין</p>'}</div></div></div></div>`;
+  $('#pf').addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); try { const r = await api(`/api/v1/businesses/${biz.id}/reports?kind=${v.kind}&year=${v.year}${v.kind === 'annual_estimate' ? '' : '&month=' + v.month}`, {method: 'POST'}); location.hash = `#c/${biz.id}/reports/${r.id}`; } catch (er) { fail(er); } });
+  const show = sub ? reps.find(r => r.id === +sub) : reps[0];
+  if (show) paintReport($('#rv'), biz, show);
+}
+function paintReport(el, biz, r) {
+  const p = r.payload || {}, lines = [];
+  if (r.kind === 'vat_period') lines.push(['עסקאות חייבות (לפני מע״מ)', p.sales?.taxable_pre_vat], ['מע״מ עסקאות', p.sales?.output_vat], ['מע״מ תשומות ציוד', p.inputs?.fixed_assets_vat], ['מע״מ תשומות אחרות', p.inputs?.other_vat]);
+  const total = r.kind === 'vat_period' ? ['מע״מ לתשלום', p.vat_payable] : null;
+  const flat = (o, pre = '') => Object.entries(o || {}).flatMap(([k, v]) => typeof v === 'number' ? [[pre + k, v]] : v && typeof v === 'object' && !Array.isArray(v) ? flat(v, pre + k + ' · ') : []);
+  const other = r.kind === 'vat_period' ? [] : flat(p).filter(([k]) => !/report_inputs|credit_points/.test(k)).slice(0, 14);
+  const signer = S.user || {};
+  el.innerHTML = `<div class="hd" style="margin-bottom:12px"><div class="t"><h2 style="font-size:22px">${KIND[r.kind]} · ${per(r.period_start, r.period_end)}</h2><p>${r.status === 'approved' ? `אושר ע״י ${esc(r.approved_by)} (${LICENSE[r.approver_license_type] || ''} ${esc(r.approver_license_number || '')})${r.submitted_at ? ' · הוגש, אסמכתא ' + esc(r.submission_ref || '') : ''}` : 'טיוטה. מתעדכנת בהכנה מחדש עד לאישור.'}</p></div></div>
+  <div class="vline">${lines.map(([l, v]) => `<div class="l"><span>${l}</span><span class="num">${ils(v)}</span></div>`).join('')}${other.map(([l, v]) => `<div class="l"><span class="small">${esc(l)}</span><span class="num">${Math.abs(v) >= 1 && !/rate|percent/.test(l) ? ils(v) : v}</span></div>`).join('')}</div>
+  ${total ? `<div class="due"><span>${total[0]}</span><strong>${ils(total[1])}</strong></div>` : ''}
+  ${(p.warnings || []).map(w => `<div class="flag warning" style="margin-top:10px">${esc(typeof w === 'string' ? w : w.message || JSON.stringify(w))}</div>`).join('')}
+  ${(p.pending_document_ids || []).length ? `<p class="small" style="margin-top:6px"><a href="#queue">לתור החריגים</a> · אחרי הבדיקה מכינים את הטיוטה מחדש</p>` : ''}
+  ${r.status === 'prepared' && S.me.can_sign ? `<form id="apf" class="card form" style="margin-top:16px"><h3>אישור מייצג</h3><div class="fg"><div class="f"><label for="ap-n">שם המאשר</label><input id="ap-n" name="approver_name" value="${esc(signer.name || S.me.name || '')}" required></div>
+  <div class="f"><label for="ap-t">רישיון</label><select id="ap-t" name="license_type">${Object.entries(LICENSE).map(([k, v]) => `<option value="${k}" ${k === signer.license_type ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+  <div class="f wide"><label for="ap-l">מספר רישיון</label><input id="ap-l" name="license_number" value="${esc(signer.license_number || '')}" required dir="ltr"></div></div>
+  <label class="check"><input type="checkbox" name="attest" required> בדקתי את הדוח ואני נושא/ת באחריות המקצועית לנכונותו</label><button class="btn pri" type="submit">אישור ונעילת התקופה</button></form>` : ''}
+  ${r.status === 'approved' && !r.submitted_at && S.me.can_sign ? `<form id="smf" class="card form" style="margin-top:16px"><h3>אחרי הגשה בפורטל רשות המסים</h3><div class="f"><label for="sm-r">מספר אסמכתא</label><input id="sm-r" name="reference" required dir="ltr"></div><button class="btn dark" type="submit">סימון כהוגש</button></form>` : ''}
+  <p class="mute small" style="margin-top:12px">ההגשה נעשית בפורטל רשות המסים בידי המייצג. ${esc(p.form_reference || '')}</p>`;
+  const a = $('#apf', el); if (a) a.addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(a)); try { await api(`/api/v1/reports/${r.id}/approve`, {method: 'POST', body: {...v, attest: !!v.attest}}); toast('הדוח אושר והתקופה ננעלה'); render(); } catch (er) { fail(er); } });
+  const sm = $('#smf', el); if (sm) sm.addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(sm)); try { await api(`/api/v1/reports/${r.id}/mark-submitted?reference=${encodeURIComponent(v.reference)}`, {method: 'POST'}); toast('סומן כהוגש'); render(); } catch (er) { fail(er); } });
+}
+async function tThreads(T, biz, sub) {
+  if (sub) return paintThread(T, +sub, `#c/${biz.id}/threads`);
+  const th = await api(`/api/v1/businesses/${biz.id}/threads`);
+  T.innerHTML = th.length ? `<div class="list card">${th.map(t => `<a class="row" style="text-decoration:none;color:inherit" href="#c/${biz.id}/threads/${t.id}"><div><b>${esc(t.title)}</b><div class="mute small">${esc(t.kind_label)} · ${esc(t.last_message || '')}</div></div><span>${t.status === 'closed' ? '<span class="pill">סגור</span>' : t.waiting_on === 'accountant' ? '<span class="pill p-rev">מחכה לך</span>' : '<span class="pill">אצל הלקוח</span>'}</span></a>`).join('')}</div>` : '<div class="empty"><div><b>אין פניות</b>שאלות ובקשות מסמכים בין המשרד ללקוח יופיעו כאן.</div></div>';
+}
+async function paintThread(T, id, back) {
+  const t = await api(`/api/v1/threads/${id}`), mine = isClient() ? 'client' : 'accountant';
+  T.innerHTML = `<div class="card" style="max-width:760px"><a href="${back}" class="small">חזרה</a><h3 style="margin-top:8px">${esc(t.title)}</h3><div class="mute small">${esc(t.kind_label)} · ${t.status === 'closed' ? 'סגור' : t.waiting_on === mine ? 'מחכה לך' : 'נשלח'}</div>
+  <div class="msgs">${t.messages.map(m => `<div class="msg ${m.role === 'system' ? 'sys' : m.role === mine ? 'me' : ''}"><small>${esc(m.author)} · ${fd(m.created_at)}</small>${esc(m.body)}</div>`).join('')}</div>
+  <form id="rf" class="form"><textarea class="in" name="body" required placeholder="תשובה" aria-label="תשובה"></textarea><div class="acts"><button class="btn pri" type="submit">שליחה</button>
+  <label class="btn">צירוף מסמך<input type="file" id="tf" multiple accept="image/*,application/pdf" hidden></label><span class="grow"></span><button class="btn ghost" type="button" id="tc">${t.status === 'closed' ? 'פתיחה מחדש' : 'סגירת הפנייה'}</button></div></form></div>`;
+  $('#rf').addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); try { await api(`/api/v1/threads/${id}/messages`, {method: 'POST', body: v}); render(); } catch (er) { fail(er); } });
+  $('#tf').addEventListener('change', async e => { if (!e.target.files.length) return; try { await uploadFiles(`/api/v1/threads/${id}/upload`, [...e.target.files]); render(); } catch (er) {} });
+  $('#tc').addEventListener('click', async () => { try { await api(`/api/v1/threads/${id}/${t.status === 'closed' ? 'reopen' : 'close'}`, {method: 'POST'}); render(); } catch (e) { fail(e); } });
+}
+async function tInsights(T, biz) {
+  const y = new Date().getFullYear();
+  const [pnl, health, close, adv] = await Promise.all([api(`/api/v1/businesses/${biz.id}/pnl?year=${y}`), api(`/api/v1/businesses/${biz.id}/health?year=${y}`), api(`/api/v1/businesses/${biz.id}/year-close?year=${y}`), api(`/api/v1/businesses/${biz.id}/advisor?year=${y}`).catch(() => null)]);
+  const months = pnl.months, mx = Math.max(1, ...months.map(x => Math.max(x.income, x.expenses)));
+  const SEV = {high: 'error', medium: 'warning', low: 'info'};
+  T.innerHTML = `<div class="grid2"><div class="card"><h3>רווח והפסד ${y}</h3><div role="img" aria-label="הכנסות והוצאות לפי חודש">${months.map(x => `<div style="display:grid;grid-template-columns:44px minmax(0,1fr) 90px;gap:8px;align-items:center;font-size:13px;margin:4px 0"><span class="mute">${x.month.slice(5)}/${x.month.slice(2, 4)}</span><span><i style="display:block;height:7px;border-radius:2px;background:var(--acc);width:${x.income / mx * 100}%"></i><i style="display:block;height:7px;border-radius:2px;background:var(--mute);opacity:.5;margin-top:2px;width:${x.expenses / mx * 100}%"></i></span><span class="num" style="text-align:left">${ils0(x.profit)}</span></div>`).join('')}</div><p class="mute small"><span style="color:var(--acc)">■</span> הכנסות · <span style="opacity:.5">■</span> הוצאות · מימין רווח</p></div>
+  <div class="card"><h3>בריאות הספרים · ${health.score}/100</h3>${health.issues.map(i => `<div class="flag ${SEV[i.severity] || 'info'}"><div><b>${esc(i.title)}</b> ${esc(i.detail || '')}<div class="small">${esc(i.action || '')}</div></div></div>`).join('') || '<p class="mute">לא נמצאו בעיות.</p>'}</div>
+  <div class="card"><h3>סגירת שנה · ${close.percent}%</h3><div class="list">${close.items.map(i => `<div class="row"><div><b>${esc(i.title)}</b><div class="mute small">${esc(i.detail || '')}</div></div><span class="pill ${i.status === 'done' ? 'p-ok' : 'p-rev'}">${i.status === 'done' ? 'בוצע' : 'פתוח'}</span></div>`).join('')}</div></div>
+  ${adv ? `<div class="card"><h3>תכנון מס (לבדיקת המייצג)</h3><div class="list">${(adv.strategies || []).map(s => `<div class="row"><div><b>${esc(s.title)}</b><div class="mute small">${s.status === 'needs_verification' ? 'דורש אימות' : esc(s.status || '')}</div></div><span class="num">${s.estimated_annual_saving ? ils0(s.estimated_annual_saving) : ''}</span></div>`).join('') || '<p class="mute">אין הצעות.</p>'}</div></div>` : ''}</div>`;
+}
+async function tRules(T, biz) {
+  const rs = await api(`/api/v1/businesses/${biz.id}/vendor-rules`), cats = Object.fromEntries((S.rules?.categories || []).map(c => [c.key, c.label]));
+  T.innerHTML = `<p class="mute">כלל נוצר כשמתקנים קטגוריה של ספק בבדיקה. מהמסמך הבא הסיווג חוזר לבד. "בדיקה תמיד" שולח כל מסמך מהספק לתור.</p>
+  ${rs.length ? `<div class="scroll"><table><thead><tr><th>ספק</th><th>מספר עוסק</th><th>קטגוריה</th><th>רמה</th><th></th></tr></thead><tbody>${rs.map(r => `<tr><td><b>${esc(r.vendor_name || '—')}</b></td><td class="num">${esc(r.vendor_id)}</td><td>${esc(cats[r.category] || r.category)}</td><td><select class="in" style="width:auto;min-height:34px" data-lv="${r.id}" aria-label="רמת אוטומציה"><option value="auto" ${r.level !== 'review' ? 'selected' : ''}>אוטומטי</option><option value="review" ${r.level === 'review' ? 'selected' : ''}>בדיקה תמיד</option></select></td><td><button class="btn sm ghost bad" data-del="${r.id}">מחיקה</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><div><b>אין עדיין כללים</b>הם נוצרים מהתיקונים שלך בתור.</div></div>'}`;
+  T.querySelectorAll('[data-lv]').forEach(s => s.addEventListener('change', async () => { try { await api(`/api/v1/vendor-rules/${s.dataset.lv}`, {method: 'PATCH', body: {level: s.value}}); toast('עודכן'); } catch (e) { fail(e); } }));
+  T.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => { try { await api(`/api/v1/vendor-rules/${b.dataset.del}`, {method: 'DELETE'}); render(); } catch (e) { fail(e); } }));
+}
+async function tSettings(T, biz) {
+  const [prof, conn, mem] = await Promise.all([api(`/api/v1/businesses/${biz.id}/profile`), api(`/api/v1/businesses/${biz.id}/connections`), api(`/api/v1/businesses/${biz.id}/members`)]);
+  T.innerHTML = `<div class="grid2"><div class="card"><h3>הלקוח באפליקציה</h3>${mem.length ? `<div class="list">${mem.map(u => `<div class="row"><div><b>${esc(u.name)}</b><div class="mute small">${esc(u.email)} · ${ROLE[u.role]}</div></div><span class="mute small">${u.last_login_at ? 'נכנס ' + ago(u.last_login_at) : 'עוד לא נכנס'}</span></div>`).join('')}</div>` : '<p class="mute">לא הוזמן אף משתמש לתיק הזה.</p>'}
+  <form id="invf" class="form" style="margin-top:12px"><div class="fg"><div class="f"><label for="iv-n">שם</label><input id="iv-n" name="name" value="${esc(biz.owner_name)}"></div><div class="f"><label for="iv-e">מייל (לא חובה)</label><input id="iv-e" name="email" type="email" dir="ltr" value="${esc(prof.contact_email || '')}"></div></div><button class="btn pri" type="submit">יצירת קישור הזמנה</button></form><div id="invl" style="margin-top:10px"></div></div>
+  <div class="card"><h3>איך מסמכים מגיעים</h3><div class="list"><div class="row"><div><b>מייל</b><div class="mute small">ספקים שולחים חשבוניות לכתובת הזו, או שהלקוח מעביר אליה</div></div></div></div>${conn.email.address ? copyBox(conn.email.address) : `<p class="mute small">כתובת קליטה במייל דורשת ספק דואר נכנס. נקודת הקליטה: <span class="num" dir="ltr">${esc(conn.email.token_webhook_path)}</span></p>`}
+  <div class="list"><div class="row"><div><b>וואטסאפ</b><div class="mute small">${conn.whatsapp.configured ? 'מחובר בשרת' : 'לא הוגדר בשרת'}</div></div></div></div>
+  <label class="check" style="margin-top:8px"><input type="checkbox" id="llm" ${biz.llm_consent ? 'checked' : ''}> קריאת מסמכים בבינה מלאכותית (בהסכמת הלקוח)</label><p class="mute small">${conn.extraction.llm_provider ? 'ספק: ' + esc(conn.extraction.llm_provider) : 'לא מוגדר ספק בשרת: נקרא רק PDF דיגיטלי, ותמונות עוברות להזנה ידנית.'}</p></div>
+  <div class="card"><h3>כרטיס לקוח</h3><form id="pr" class="form"><div class="f"><label for="pr-e">מייל ליצירת קשר</label><input id="pr-e" name="contact_email" type="email" dir="ltr" value="${esc(prof.contact_email || '')}"></div><div class="f"><label for="pr-t">תגיות</label><input id="pr-t" name="tags" value="${esc(prof.tags || '')}"></div><div class="f"><label for="pr-n">הערות פנימיות (הלקוח לא רואה)</label><textarea id="pr-n" name="internal_notes">${esc(prof.internal_notes || '')}</textarea></div><button class="btn" type="submit">שמירה</button></form></div></div>`;
+  $('#invf').addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); try { const r = await api('/api/v1/invites', {method: 'POST', body: {role: 'client', business_id: biz.id, name: v.name || null, email: v.email || null}}); $('#invl').innerHTML = `<p class="small">שלחו ללקוח את הקישור (בתוקף 14 יום, חד-פעמי):</p>${copyBox(location.origin + r.path)}`; } catch (er) { fail(er); } });
+  $('#pr').addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); try { await api(`/api/v1/businesses/${biz.id}/profile`, {method: 'PATCH', body: {contact_email: v.contact_email || null, tags: v.tags || null, internal_notes: v.internal_notes || null}}); toast('נשמר'); } catch (er) { fail(er); } });
+  $('#llm').addEventListener('change', async e => { try { await api(`/api/v1/businesses/${biz.id}/consent?llm_consent=${e.target.checked}`, {method: 'PUT'}); toast('עודכן'); } catch (er) { e.target.checked = !e.target.checked; fail(er); } });
+}
+
+/* --- פניות, צוות, חשבון --- */
+async function vInbox(V) {
+  crumbs('פניות');
+  const r = route(); if (r.rest[0]) { V.innerHTML = '<div class="wrap" id="tw"></div>'; return paintThread($('#tw'), +r.rest[0], '#inbox'); }
+  const ib = await api('/api/v1/inbox');
+  V.innerHTML = `<div class="wrap"><div class="hd"><div class="t"><h1>${ib.threads.length ? ib.threads.length + ' פניות מחכות לך' : 'אין פניות שמחכות לך'}</h1><p>תשובות של לקוחות, מסמכים שהועלו ושאלות חדשות, מכל התיקים.</p></div></div>
+  ${ib.threads.length ? `<div class="card list">${ib.threads.map(t => `<a class="row" style="text-decoration:none;color:inherit" href="#inbox/${t.id}"><div><b>${esc(t.title)}</b><div class="mute small">${esc(t.business_name)} · ${esc(t.last_message || '')}</div></div><span class="mute small">${ago(t.updated_at)}</span></a>`).join('')}</div>` : ''}</div>`;
+}
+async function vTeam(V) {
+  crumbs('צוות');
+  const [us, bs] = await Promise.all([api('/api/v1/users'), api('/api/v1/businesses')]);
+  const bname = Object.fromEntries(bs.map(b => [b.id, b.name]));
+  V.innerHTML = `<div class="wrap"><div class="hd"><div class="t"><h1>צוות ולקוחות עם גישה</h1><p>מנהל רואה את כל התיקים. מנהל/ת חשבונות רואה את התיקים שפתח/ה או שהוקצו לו/ה.</p></div><button class="btn pri" id="invA">הזמנת איש צוות</button></div>
+  <div class="scroll"><table><thead><tr><th>שם</th><th>תפקיד</th><th>תיקים</th><th>כניסה אחרונה</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td><b>${esc(u.name)}</b><div class="mute small">${esc(u.email)}</div></td><td>${ROLE[u.role]}</td><td class="small">${u.role === 'admin' ? 'הכל' : (u.businesses || []).map(i => esc(bname[i] || '#' + i)).join(', ') || '—'}</td><td class="small mute">${u.last_login_at ? ago(u.last_login_at) : '—'}</td><td>${u.id === (S.user && S.user.id) ? '' : `<button class="btn sm ghost ${u.active ? 'bad' : ''}" data-act="${u.id}" data-v="${u.active ? 0 : 1}">${u.active ? 'השבתה' : 'הפעלה'}</button>`}</td></tr>`).join('')}</tbody></table></div><div id="invl2" style="margin-top:14px"></div></div>`;
+  $('#invA').addEventListener('click', async () => { try { const r = await api('/api/v1/invites', {method: 'POST', body: {role: 'accountant'}}); $('#invl2').innerHTML = `<div class="card"><p class="small">קישור הצטרפות לאיש צוות (חד-פעמי, 14 יום):</p>${copyBox(location.origin + r.path)}</div>`; } catch (e) { fail(e); } });
+  V.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => { try { await api(`/api/v1/users/${b.dataset.act}`, {method: 'PATCH', body: {active: b.dataset.v === '1'}}); render(); } catch (e) { fail(e); } }));
+}
+async function vAccount(V) {
+  crumbs('החשבון שלי');
+  const u = S.user;
+  V.innerHTML = `<div class="${isClient() ? '' : 'wrap'}"><div class="grid2"><div class="card"><h3>${esc(u ? u.name : S.me.name)}</h3><p class="mute">${esc(u ? u.email : 'כניסה במפתח API')} · ${ROLE[S.me.role]}</p>
+  ${u && S.me.role !== 'client' ? `<form id="lf" class="form"><div class="fg"><div class="f"><label for="lc-t">רישיון לחתימה</label><select id="lc-t" name="license_type"><option value="">ללא</option>${Object.entries(LICENSE).map(([k, v]) => `<option value="${k}" ${k === u.license_type ? 'selected' : ''}>${v}</option>`).join('')}</select></div><div class="f"><label for="lc-n">מספר רישיון</label><input id="lc-n" name="license_number" dir="ltr" value="${esc(u.license_number || '')}"></div></div><button class="btn" type="submit">שמירה</button></form>` : ''}
+  <button class="btn" id="lo" style="margin-top:14px">יציאה</button></div>
+  ${u ? `<div class="card"><h3>שינוי סיסמה</h3><form id="pw" class="form"><div class="f"><label for="pw-c">סיסמה נוכחית</label><input id="pw-c" name="current" type="password" required dir="ltr" autocomplete="current-password"></div><div class="f"><label for="pw-n">סיסמה חדשה</label><input id="pw-n" name="new" type="password" minlength="8" required dir="ltr" autocomplete="new-password"></div><button class="btn" type="submit">עדכון</button></form></div>` : ''}</div></div>`;
+  $('#lo').addEventListener('click', logout);
+  const lf = $('#lf'); if (lf) lf.addEventListener('submit', async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(lf)); try { S.user = await api('/api/v1/me/license', {method: 'PATCH', body: {license_type: v.license_type || null, license_number: v.license_number || null}}); toast('נשמר'); } catch (er) { fail(er); } });
+  const pw = $('#pw'); if (pw) pw.addEventListener('submit', async e => { e.preventDefault(); try { await api('/api/v1/auth/password', {method: 'POST', body: Object.fromEntries(new FormData(pw))}); pw.reset(); toast('הסיסמה עודכנה. שאר החיבורים נותקו'); } catch (er) { fail(er); } });
+}
+
+/* ===== אפליקציית הלקוח ===== */
+function bizId() { return (S.me.businesses || [])[0]; }
+async function renderClient() {
+  const r = route(), name = r.name || 'home', bid = bizId();
+  if (!bid) { root.innerHTML = '<div class="empty"><div><b>החשבון עוד לא משויך לעסק</b>פנו למשרד.</div></div>'; return; }
+  root.innerHTML = `<div class="capp">${S.demo ? '<div class="banner">מצב הדגמה</div>' : ''}<div class="chead"><div class="brand" style="padding:0">${LOGO}<span>קבלה</span></div><a class="btn ghost sm" href="#account">${ic('user', 18)}</a></div><div class="cbody" id="cv"><div class="loading"><span class="spin"></span></div></div></div>
+  <div class="fab"><label>${ic('cam', 20)} צילום / העלאת מסמך<input type="file" id="cap" accept="image/*,application/pdf" capture="environment"></label></div>
+  <nav class="cnav" aria-label="ניווט">${[['home', 'home', 'בית'], ['docs', 'docs', 'מסמכים'], ['messages', 'chat', 'הודעות'], ['account', 'user', 'חשבון']].map(([k, i, l]) => `<a href="#${k}" class="${k === name || (name === 'thread' && k === 'messages') ? 'on' : ''}">${ic(i, 22)}${l}</a>`).join('')}</nav>`;
+  $('#cap').addEventListener('change', async e => { const f = [...e.target.files]; if (!f.length) return; try { await uploadFiles(`/api/v1/businesses/${bid}/documents/upload`, f); render(); } catch (er) {} });
+  const V = $('#cv');
+  try {
+    if (name === 'docs') await cDocs(V, bid);
+    else if (name === 'messages') await cMessages(V, bid);
+    else if (name === 'thread') await paintThread(V, +r.rest[0], '#messages');
+    else if (name === 'account') await vAccount(V);
+    else await cHome(V, bid);
+  } catch (e) { V.innerHTML = `<div class="empty"><div><b>לא הצלחנו לטעון</b>${esc(e.message)}</div></div>`; }
+}
+async function cHome(V, bid) {
+  const [est, bank, th, docs] = await Promise.all([api(`/api/v1/businesses/${bid}/period-estimate`), api(`/api/v1/businesses/${bid}/bank/unmatched`), api(`/api/v1/businesses/${bid}/threads?status=open`), api(`/api/v1/businesses/${bid}/documents?limit=5`)]);
+  const open = bank.transactions_without_document.filter(t => !t.client_answer), mine = th.filter(t => t.waiting_on === 'client' && !(t.refs && (t.refs.bank_tx_ids || []).length));
+  const first = ((S.user && S.user.name) || S.me.name || '').split(' ')[0];
+  const hour = new Date().getHours(), greet = hour < 12 ? 'בוקר טוב' : hour < 18 ? 'צהריים טובים' : 'ערב טוב';
+  V.innerHTML = `<div class="hello">${greet}${first ? ', ' + esc(first) : ''}</div>
+  <div class="ccard"><div class="mute small">מע״מ צפוי · ${esc(est.period_label)}</div><div class="big">${ils0(est.vat_payable)}</div><div class="mute small" style="margin-top:4px">לפי ${est.counted} מסמכים שנרשמו · עוד ${est.days_to_end} ימים לסוף התקופה</div></div>
+  <div style="font-weight:700">${open.length + mine.length ? `המשרד צריך ממך ${open.length + mine.length} דברים` : 'אין בקשות פתוחות'}</div>
+  ${open.map(t => `<div class="ccard req"><div class="amt"><span>${esc(t.description)}</span><span class="num">${ils(Math.abs(t.amount))}</span></div><div class="mute small">חיוב ${t.account === 'card' ? 'בכרטיס' : 'בבנק'} בלי קבלה · ${fd(t.date)}</div>
+  <div class="opts"><label>צילום קבלה<input type="file" accept="image/*,application/pdf" capture="environment" data-up="${t.id}"></label><button data-ans="private" data-tx="${t.id}">הוצאה פרטית</button><button data-ans="no_invoice" data-tx="${t.id}">אין חשבונית</button></div></div>`).join('')}
+  ${mine.map(t => `<a class="ccard" style="text-decoration:none;color:inherit;display:block" href="#thread/${t.id}"><b>${esc(t.title)}</b><div class="mute small clamp">${esc(t.last_message || '')}</div></a>`).join('')}
+  <div class="ccard"><div style="font-weight:700;margin-bottom:4px">מסמכים אחרונים</div>${docs.length ? docs.map(d => `<div class="mini"><span>${esc(docTitle(d))}<br><span class="mute small">${fd(EX(d).doc_date)} · ${esc(SOURCE[d.source] || '')}</span></span><span style="text-align:left"><span class="num">${docTotal(d)}</span><br>${d.status === 'confirmed' ? '<span class="pill p-ok">נרשם</span>' : d.status === 'pending_review' ? '<span class="pill">אצל המשרד</span>' : '<span class="pill">נדחה</span>'}</span></div>`).join('') : '<p class="mute small">עוד אין מסמכים. צלמו קבלה או חשבונית בכפתור למטה.</p>'}</div>`;
+  V.querySelectorAll('[data-ans]').forEach(b => b.addEventListener('click', async () => { try { await api(`/api/v1/bank/${b.dataset.tx}/answer`, {method: 'POST', body: {answer: b.dataset.ans}}); toast(b.dataset.ans === 'private' ? 'סומן כפרטי' : 'נרשם: אין חשבונית', () => api(`/api/v1/bank/${b.dataset.tx}/undo-answer`, {method: 'POST'})); render(); } catch (e) { fail(e); } }));
+  V.querySelectorAll('[data-up]').forEach(i => i.addEventListener('change', async () => { if (!i.files.length) return; try { const r = await uploadFiles(`/api/v1/bank/${i.dataset.up}/upload`, [...i.files]); if (r.matched) toast('הקבלה נקלטה והותאמה לחיוב'); render(); } catch (e) {} }));
+}
+async function cDocs(V, bid) {
+  const docs = await api(`/api/v1/businesses/${bid}/documents?limit=100`);
+  V.innerHTML = `<div class="hello">המסמכים שלי</div><div class="ccard">${docs.length ? docs.map(d => `<div class="mini"><span>${esc(docTitle(d))}<br><span class="mute small">${fd(EX(d).doc_date)} · ${d.direction === 'income' ? 'הכנסה' : 'הוצאה'}</span></span><span style="text-align:left"><span class="num">${docTotal(d)}</span><br>${d.status === 'confirmed' ? '<span class="pill p-ok">נרשם</span>' : d.status === 'pending_review' ? '<span class="pill">אצל המשרד</span>' : '<span class="pill">נדחה</span>'}</span></div>`).join('') : '<p class="mute">עוד אין מסמכים.</p>'}</div>`;
+}
+async function cMessages(V, bid) {
+  const th = await api(`/api/v1/businesses/${bid}/threads`);
+  V.innerHTML = `<div class="hello">הודעות</div><button class="btn" id="nq">שאלה חדשה למשרד</button><div class="ccard">${th.length ? th.map(t => `<a class="mini" style="text-decoration:none;color:inherit" href="#thread/${t.id}"><span><b>${esc(t.title)}</b><br><span class="mute small">${esc(t.last_message || '')}</span></span>${t.status === 'open' && t.waiting_on === 'client' ? '<span class="pill p-rev">מחכה לך</span>' : t.status === 'closed' ? '<span class="pill">סגור</span>' : ''}</a>`).join('') : '<p class="mute">אין הודעות.</p>'}</div>`;
+  $('#nq').addEventListener('click', () => modal(`<h2>שאלה למשרד</h2><form class="form"><div class="f"><label for="q-t">נושא</label><input id="q-t" name="title" required></div><div class="f"><label for="q-b">הודעה</label><textarea id="q-b" name="body" required></textarea></div><div class="err"></div><div class="acts"><button class="btn pri" type="submit">שליחה</button><button class="btn ghost" type="button" data-close>ביטול</button></div></form>`,
+    async (v, m, close) => { await api(`/api/v1/businesses/${bid}/threads`, {method: 'POST', body: {kind: 'question', title: v.title, body: v.body}}); close(); toast('נשלח'); render(); }));
+}
+
+boot();
+}
 </script>
 </body>
 </html>

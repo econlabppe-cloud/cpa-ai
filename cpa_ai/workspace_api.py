@@ -346,10 +346,13 @@ def register(app, *, session, principal, actor, require_admin, ingest_files, not
         tx = services.get(s, BankTransaction, tx_id)
         biz = services.get(s, Business, tx.business_id)
         out = await ingest_files(s, biz, files, p.name or "anonymous")
-        if len(out["documents"]) == 1 and tx.status == "open":
-            tx.matched_document_id, tx.status, tx.client_answer = out["documents"][0], "matched", None
+        # קבלה שכבר נקלטה (למשל מהמייל) — מתאימים לחיוב את המסמך הקיים
+        target = out["documents"][0] if len(out["documents"]) == 1 else \
+            out["duplicates"][0]["of"] if not out["documents"] and len(out["duplicates"]) == 1 else None
+        if target and tx.status == "open":
+            tx.matched_document_id, tx.status, tx.client_answer = target, "matched", None
             services.audit(s, p.name or "anonymous", "bank_match", "bank_transaction", tx.id,
-                           document_id=out["documents"][0], via="charge_upload")
+                           document_id=target, via="charge_upload")
             _close_answered_requests(s, tx.business_id, p.name or "anonymous", p.role)
             s.commit()
             out["matched"] = True

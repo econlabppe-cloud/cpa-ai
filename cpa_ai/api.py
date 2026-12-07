@@ -255,8 +255,9 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
         html = (STATIC / "index.html").read_text(encoding="utf-8")
         html = html.replace("<script>", f'<script nonce="{nonce}">').replace("<style>", f'<style nonce="{nonce}">')
         csp = ("default-src 'none'; "
-               f"script-src 'nonce-{nonce}'; style-src-elem 'nonce-{nonce}'; style-src-attr 'unsafe-inline'; "
-               "connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; "
+               f"script-src 'nonce-{nonce}'; style-src-elem 'nonce-{nonce}' https://fonts.googleapis.com; "
+               "style-src-attr 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; "
+               "font-src 'self' https://fonts.gstatic.com; frame-src blob:; manifest-src 'self'; "
                "base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
         return HTMLResponse(html, headers={"Content-Security-Policy": csp, "Cache-Control": "no-store"})
 
@@ -266,21 +267,20 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
 
     @app.get("/favicon.ico", include_in_schema=False)
     def favicon():
-        svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' "
-               "x2='1' y2='1'><stop offset='0' stop-color='#4f46e5'/><stop offset='1' stop-color='#7c3aed'/>"
-               "</linearGradient></defs><rect width='32' height='32' rx='9' fill='url(#g)'/><path d='M9 17.5l4.5 4.5L23 11' "
-               "stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' "
+               "fill='#00a862'/><path d='M10 8h9l4 4v12H10z' fill='white'/><path d='M13 16h7M13 20h5' stroke='#00a862' "
+               "stroke-width='2' stroke-linecap='round'/></svg>")
         return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/manifest.webmanifest", include_in_schema=False)
     def manifest():
         """התקנה על מסך הבית בטלפון. האייקון מוטמע כדי שלא תהיה בקשת רשת נוספת."""
         icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-                "%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' "
-                "stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+                "%3Crect width='32' height='32' rx='8' fill='%2300a862'/%3E%3Cpath d='M10 8h9l4 4v12H10z' fill='white'/%3E"
+                "%3C/svg%3E")
         return JSONResponse({
-            "name": "CPA-AI — הנהלת חשבון", "short_name": "CPA-AI", "lang": "he", "dir": "rtl",
-            "start_url": "/", "display": "standalone", "background_color": "#f5f6fb", "theme_color": "#4f46e5",
+            "name": "קבלה — הנהלת חשבונות אוטומטית", "short_name": "קבלה", "lang": "he", "dir": "rtl",
+            "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#00a862",
             "icons": [{"src": icon, "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]},
             media_type="application/manifest+json")
 

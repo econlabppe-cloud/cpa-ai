@@ -1,7 +1,8 @@
 """מחלץ מבוסס Claude (Anthropic) — טקסט, תמונה או PDF סרוק, עם פלט מובנה.
 
 המודל מחלץ עובדות בלבד. שיעורי מס, ניכויים והחלטה על בדיקה אנושית נקבעים במנוע הכללים.
-שליחה רק בהסכמת העסק (llm_consent). מפתח: ANTHROPIC_API_KEY. מודל: CPA_AI_CLAUDE_MODEL.
+שליחה רק בהסכמת העסק (llm_consent). מפתח: ANTHROPIC_API_KEY, או AI_GATEWAY_API_KEY (Vercel AI Gateway).
+מודל: CPA_AI_CLAUDE_MODEL.
 """
 from __future__ import annotations
 
@@ -16,6 +17,8 @@ from ..schemas import ExtractedDocument
 from .openai_llm import SYSTEM_PROMPT
 
 DEFAULT_MODEL = "claude-opus-5-5"
+GATEWAY_URL = "https://ai-gateway.vercel.sh"
+GATEWAY_MODEL = "anthropic/claude-sonnet-5.5"  # קריאת קבלות: מהיר וזול, עם ראייה ופלט מובנה
 
 
 class ClaudeUnavailable(RuntimeError):
@@ -50,9 +53,20 @@ def _client():
         import anthropic
     except ImportError as e:  # pragma: no cover - תלוי בהתקנה
         raise ClaudeUnavailable("חבילת anthropic אינה מותקנת (pip install anthropic)") from e
-    if not (os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")):
-        raise ClaudeUnavailable("ANTHROPIC_API_KEY אינו מוגדר")
-    return anthropic.Anthropic()
+    if os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"):
+        return anthropic.Anthropic()
+    gateway = os.getenv("AI_GATEWAY_API_KEY")
+    if gateway:  # Vercel AI Gateway: אותו API של Anthropic, חיוב דרך חשבון Vercel
+        return anthropic.Anthropic(api_key=gateway, base_url=GATEWAY_URL)
+    raise ClaudeUnavailable("לא הוגדר ANTHROPIC_API_KEY או AI_GATEWAY_API_KEY")
+
+
+def _model() -> str:
+    explicit = os.getenv("CPA_AI_CLAUDE_MODEL")
+    if explicit:
+        return explicit
+    direct = os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")
+    return GATEWAY_MODEL if os.getenv("AI_GATEWAY_API_KEY") and not direct else DEFAULT_MODEL
 
 
 def available() -> bool:
@@ -80,7 +94,7 @@ def extract(text: str | None = None, image: bytes | None = None, mime: str = "im
     content.append({"type": "text", "text": "Extract the document fields."})
 
     response = client.messages.parse(
-        model=os.getenv("CPA_AI_CLAUDE_MODEL", DEFAULT_MODEL),
+        model=_model(),
         max_tokens=4000,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": content}],
