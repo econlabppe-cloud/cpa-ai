@@ -277,8 +277,10 @@ def test_me_endpoint_reports_role_and_signing_rights(tmp_path, monkeypatch):
     users = {"a": "מנהל", "c": {"name": "דנה", "role": "client", "businesses": [1]},
              "r": {"name": "רו\"ח", "role": "accountant", "businesses": [1]}}
     cl = TestClient(create_app("sqlite://", users=users))
-    assert cl.get("/api/v1/me", headers={"X-API-Key": "a"}).json() == {
+    me = cl.get("/api/v1/me", headers={"X-API-Key": "a"}).json()
+    assert {k: me[k] for k in ("name", "role", "is_admin", "can_sign", "businesses")} == {
         "name": "מנהל", "role": "admin", "is_admin": True, "can_sign": True, "businesses": None}
+    assert me["user"] is None  # מפתח API, לא משתמש עם סיסמה
     client_me = cl.get("/api/v1/me", headers={"X-API-Key": "c"}).json()
     assert client_me["can_sign"] is False and client_me["is_admin"] is False and client_me["businesses"] == [1]
     assert cl.get("/api/v1/me", headers={"X-API-Key": "r"}).json()["can_sign"] is True

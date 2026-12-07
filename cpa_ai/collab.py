@@ -102,10 +102,14 @@ def list_threads(s: Session, business_ids: list[int], status: str | None = None,
     return list(s.scalars(q.order_by(Thread.updated_at.desc())))
 
 
-def request_receipts(s: Session, business_id: int, author: str, role: str) -> Thread | None:
-    """בקשת קבלות אחת לכל חיובי הבנק/האשראי שאין להם מסמך. None אם אין מה לבקש."""
+def request_receipts(s: Session, business_id: int, author: str, role: str,
+                     older_than: date | None = None) -> Thread | None:
+    """בקשת קבלות אחת לכל חיובי הבנק/האשראי שאין להם מסמך. None אם אין מה לבקש.
+    older_than: רק חיובים מהתאריך הזה ואחורה (הבקשה האוטומטית מחכה יומיים שהקבלה תגיע לבד).
+    חיוב שהלקוח כבר ענה עליו ("אין חשבונית") לא נשאל שוב."""
     from . import banking
-    open_tx = banking.unmatched(s, business_id)["transactions_without_document"]
+    open_tx = [t for t in banking.unmatched(s, business_id)["transactions_without_document"]
+               if not t.get("client_answer") and (older_than is None or t["date"] <= older_than.isoformat())]
     already = set()
     for th in list_threads(s, [business_id], status="open"):
         already.update(th.refs.get("bank_tx_ids", []))

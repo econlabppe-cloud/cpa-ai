@@ -88,6 +88,8 @@ class VendorRule(Base):
     vendor_id: Mapped[str] = mapped_column(String(9))
     vendor_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     category: Mapped[str] = mapped_column(String(40))
+    # auto: הסיווג נלקח והמסמך עובר את שאר הבדיקות כרגיל · review: כל מסמך מהספק ממתין לבדיקה אנושית
+    level: Mapped[str] = mapped_column(String(16), default="auto", server_default="auto")
     created_by: Mapped[str] = mapped_column(String(200), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
@@ -103,6 +105,8 @@ class BankTransaction(Base):
     account: Mapped[str] = mapped_column(String(16), default="bank", server_default="bank")  # bank | card
     matched_document_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="open", server_default="open")  # open|matched|ignored
+    # תשובת הלקוח לחיוב בלי מסמך: private (הוצאה פרטית) | no_invoice (אין חשבונית — החלטת הרו"ח)
+    client_answer: Mapped[str | None] = mapped_column(String(16), nullable=True)
     external_hash: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
@@ -164,6 +168,46 @@ class ThreadMessage(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class User(Base):
+    """משתמש עם כניסה בסיסמה. businesses: רשימת מזהי עסקים (לרו"ח שאינו מנהל וללקוח); למנהל — כל העסקים."""
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(200), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    role: Mapped[str] = mapped_column(String(16))  # admin | accountant | client
+    password_hash: Mapped[str] = mapped_column(String(300))
+    businesses: Mapped[list] = mapped_column(JSON, default=list)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1")
+    license_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    license_number: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class UserSession(Base):
+    """נשמר רק גיבוב של אסימון הכניסה: גם מי שקורא את המסד לא יכול להתחזות למשתמש."""
+    __tablename__ = "user_sessions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Invite(Base):
+    __tablename__ = "invites"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    role: Mapped[str] = mapped_column(String(16))  # accountant | client
+    business_id: Mapped[int | None] = mapped_column(ForeignKey("businesses.id"), nullable=True)
+    name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    email: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    created_by: Mapped[str] = mapped_column(String(200))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class AuditLog(Base):
     """יומן פעולות בלתי ניתן לעריכה דרך ה-API (תיקון 13 לחוק הגנת הפרטיות — תיעוד גישה ושינויים)."""
     __tablename__ = "audit_log"
@@ -187,8 +231,16 @@ def normalize_url(url: str) -> str:
     return url
 
 
+def configured_database_url() -> str | None:
+    """CPA_AI_DATABASE_URL, ואם אין — המשתנים שחיבור Postgres מ-Vercel Marketplace (Neon) מגדיר לבד."""
+    for key in ("CPA_AI_DATABASE_URL", "DATABASE_URL", "POSTGRES_URL"):
+        if os.getenv(key):
+            return os.getenv(key)
+    return None
+
+
 def make_sessionmaker(url: str | None = None):
-    url = normalize_url(url or os.getenv("CPA_AI_DATABASE_URL", "sqlite:///./cpa_ai.db"))
+    url = normalize_url(url or configured_database_url() or "sqlite:///./cpa_ai.db")
     kwargs: dict = {}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}

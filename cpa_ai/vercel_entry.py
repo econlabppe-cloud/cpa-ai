@@ -9,14 +9,18 @@ os.environ.setdefault("CPA_AI_OCR", "off")              # אין Tesseract בס�
 
 
 def _missing_auth() -> bool:
-    return not (os.getenv("CPA_AI_USERS") or os.getenv("CPA_AI_API_KEY"))
+    """הדגמה רק כשאין שום אמצעי כניסה: לא מפתחות ולא מצב משתמשים (CPA_AI_AUTH=accounts עם מסד מוגדר)."""
+    from .db import configured_database_url
+    accounts_mode = os.getenv("CPA_AI_AUTH") == "accounts" and bool(configured_database_url())
+    return not (os.getenv("CPA_AI_USERS") or os.getenv("CPA_AI_API_KEY") or accounts_mode)
 
 
 def _missing() -> list[str]:
     out = []
-    if not (os.getenv("CPA_AI_USERS") or os.getenv("CPA_AI_API_KEY")):
-        out.append("CPA_AI_USERS (או CPA_AI_API_KEY) — מפתח הכניסה")
-    if not os.getenv("CPA_AI_DATABASE_URL"):
+    if _missing_auth():
+        out.append("CPA_AI_AUTH=accounts (כניסה במשתמשים) או CPA_AI_USERS / CPA_AI_API_KEY")
+    from .db import configured_database_url
+    if not configured_database_url():
         out.append("CPA_AI_DATABASE_URL — כתובת PostgreSQL (ב-Vercel אין דיסק קבוע ל-SQLite)")
     return out
 

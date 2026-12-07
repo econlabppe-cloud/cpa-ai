@@ -94,3 +94,20 @@ def test_favicon_is_served():
     c = TestClient(create_app("sqlite://", demo=True))
     r = c.get("/favicon.ico")
     assert r.status_code == 200 and r.headers["content-type"].startswith("image/svg")
+
+
+def test_vercel_entry_accounts_mode_requires_sign_in(monkeypatch, tmp_path):
+    """עם CPA_AI_AUTH=accounts ומסד מוגדר: לא הדגמה, וכל נתון דורש כניסה."""
+    for k in ("CPA_AI_USERS", "CPA_AI_API_KEY", "CPA_AI_ALLOW_INSECURE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("CPA_AI_AUTH", "accounts")
+    monkeypatch.setenv("CPA_AI_DATABASE_URL", f"sqlite:///{tmp_path / 'x.db'}")
+    monkeypatch.setenv("CPA_AI_STORAGE", "disk")  # vercel_entry קובע ברירות מחדל לסביבה; כאן הן נשמרות לבדיקה
+    monkeypatch.setenv("CPA_AI_OCR", "auto")
+    sys.modules.pop("cpa_ai.vercel_entry", None)
+    mod = importlib.import_module("cpa_ai.vercel_entry")
+    c = TestClient(mod.app)
+    assert c.get("/api/v1/health").json()["demo"] is False
+    assert c.get("/api/v1/businesses").status_code == 401
+    assert c.get("/api/v1/auth/state").json()["setup_needed"] is True
+    sys.modules.pop("cpa_ai.vercel_entry", None)

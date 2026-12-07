@@ -278,7 +278,7 @@ def unmatched(s: Session, business_id: int) -> dict:
     return {
         "transactions_without_document": [
             {"id": t.id, "date": t.tx_date.isoformat(), "description": t.description, "amount": t.amount,
-             "account": t.account or "bank"}
+             "account": t.account or "bank", "client_answer": t.client_answer}
             for t in open_debits],
         "documents_without_payment": no_payment,
     }

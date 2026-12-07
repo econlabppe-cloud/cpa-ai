@@ -3,7 +3,7 @@ uvicorn[standard]>=0.30
 pydantic>=2.7
 sqlalchemy>=2.0
 python-multipart>=0.0.9
-pypdf>=4.0          # טקסט מ-PDF דיגיטלי
+pypdf>=7.0          # טקסט מ-PDF דיגיטלי
 # אופציונלי — חילוץ באמצעות LLM (מחייב הסכמת העסק ו-OPENAI_API_KEY)
 # openai>=1.40
 # פיתוח ובדיקות

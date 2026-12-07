@@ -15,6 +15,7 @@ from sqlalchemy import select
 import threading
 import uuid
 
+from . import accounts
 from . import extraction
 from . import ingest as ingest_mod
 from . import services
@@ -35,6 +36,7 @@ DEFAULT_RATE_LIMITS = {"api": (600, 60), "inbound": (120, 60), "authfail": (20, 
 
 # מצב הדגמה: פעולות שרק מחשבות ואינן מזינות מידע (ההכנה של דוחות נשמרת בדמו בלבד)
 DEMO_WRITABLE = ("/advisor/optimize", "/advisor/what-if")
+SESSION_COOKIE = "cpa_session"
 
 
 def create_app(database_url: str | None = None, api_key: str | None = None,
@@ -65,8 +67,8 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
         principals = {shared: Principal(None, "admin", None)} if shared else {}
     if demo:
         principals = {}  # הדגמה: בלי מפתח, אבל קריאה בלבד ועל נתוני דמו זמניים (ראו guard)
-    if not principals and not demo and os.getenv("CPA_AI_ALLOW_INSECURE") != "1":
-        raise RuntimeError("לא הוגדר CPA_AI_API_KEY (או CPA_AI_USERS). לפיתוח מקומי בלבד: CPA_AI_ALLOW_INSECURE=1")
+    # בלי מפתחות: הכניסה היא רק במשתמש וסיסמה (accounts.py). מצב פתוח — בהדגמה או בפיתוח מקומי מפורש בלבד
+    open_mode = demo or (not principals and os.getenv("CPA_AI_ALLOW_INSECURE") == "1")
 
     # הדגמה: מסד SQLite אחד בזיכרון עם חיבור יחיד — בקשות מקבילות היו מתנגשות ("bad parameter or API misuse"),
     # ולכן מעבדים אותן בזו אחר זו. בשימוש רגיל (Postgres/קובץ) אין נעילה
@@ -94,16 +96,26 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
         # שמות בעברית מגיעים מקודדי URL (כותרות HTTP מוגבלות ל-ISO-8859-1)
         claimed = unquote(x_actor or "anonymous")[:200]
         found: Principal | None = None
-        if not principals:
-            found = Principal(claimed, "admin", None)  # מצב פיתוח מפורש בלבד (CPA_AI_ALLOW_INSECURE=1)
-        else:
+        token = request.cookies.get(SESSION_COOKIE)
+        if token and not demo:
+            with SessionLocal() as db:
+                user = accounts.user_for_token(db, token)
+                found = accounts.principal_of(user) if user else None
+            if found is not None and request.method not in ("GET", "HEAD", "OPTIONS") \
+                    and request.headers.get("x-requested-with") != "cpa":
+                # עוגייה נשלחת אוטומטית מכל אתר; כותרת מותאמת אפשר לשלוח רק מהדף שלנו (אין CORS) — הגנת CSRF
+                raise HTTPException(403, "בקשה נחסמה: חסרה כותרת אימות של הממשק")
+        if found is None and x_api_key:
             for k, p in principals.items():
-                if x_api_key and secrets.compare_digest(x_api_key, k):
+                if secrets.compare_digest(x_api_key, k):
                     found = p if p.name else p.with_name(claimed)  # מפתח אישי — השם מהמפתח
                     break
+        if found is None and open_mode:
+            found = Principal(claimed, "admin", None)  # הדגמה או פיתוח מקומי מפורש (CPA_AI_ALLOW_INSECURE=1)
         if found is None:
-            limiter.hit(f"authfail:{ip}", *limits["authfail"])
-            raise HTTPException(401, "מפתח API חסר או שגוי")
+            if x_api_key or token:
+                limiter.hit(f"authfail:{ip}", *limits["authfail"])
+            raise HTTPException(401, "נדרשת כניסה")
         request.state.principal = found
         return found
 
@@ -124,7 +136,7 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
             raise HTTPException(403, "אישור והגשת דוח שמורים למייצג מורשה (רו\"ח, יועץ מס או עו\"ד)")
         return p
 
-    OPEN_PREFIXES = ("/api/v1/inbound/", "/api/v1/health")
+    OPEN_PREFIXES = ("/api/v1/inbound/", "/api/v1/health", "/api/v1/auth/", "/api/v1/cron/")
 
     def scope(request: Request, x_api_key: Optional[str] = Header(None), x_actor: Optional[str] = Header(None),
               s=Depends(session)) -> None:
@@ -243,8 +255,9 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
         html = (STATIC / "index.html").read_text(encoding="utf-8")
         html = html.replace("<script>", f'<script nonce="{nonce}">').replace("<style>", f'<style nonce="{nonce}">')
         csp = ("default-src 'none'; "
-               f"script-src 'nonce-{nonce}'; style-src-elem 'nonce-{nonce}'; style-src-attr 'unsafe-inline'; "
-               "connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; "
+               f"script-src 'nonce-{nonce}'; style-src-elem 'nonce-{nonce}' https://fonts.googleapis.com; "
+               "style-src-attr 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; "
+               "font-src 'self' https://fonts.gstatic.com; frame-src blob:; manifest-src 'self'; "
                "base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
         return HTMLResponse(html, headers={"Content-Security-Policy": csp, "Cache-Control": "no-store"})
 
@@ -254,29 +267,31 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
 
     @app.get("/favicon.ico", include_in_schema=False)
     def favicon():
-        svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' "
-               "x2='1' y2='1'><stop offset='0' stop-color='#4f46e5'/><stop offset='1' stop-color='#7c3aed'/>"
-               "</linearGradient></defs><rect width='32' height='32' rx='9' fill='url(#g)'/><path d='M9 17.5l4.5 4.5L23 11' "
-               "stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' "
+               "fill='#00a862'/><path d='M10 8h9l4 4v12H10z' fill='white'/><path d='M13 16h7M13 20h5' stroke='#00a862' "
+               "stroke-width='2' stroke-linecap='round'/></svg>")
         return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/manifest.webmanifest", include_in_schema=False)
     def manifest():
         """התקנה על מסך הבית בטלפון. האייקון מוטמע כדי שלא תהיה בקשת רשת נוספת."""
         icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-                "%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' "
-                "stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+                "%3Crect width='32' height='32' rx='8' fill='%2300a862'/%3E%3Cpath d='M10 8h9l4 4v12H10z' fill='white'/%3E"
+                "%3C/svg%3E")
         return JSONResponse({
-            "name": "CPA-AI — הנהלת חשבון", "short_name": "CPA-AI", "lang": "he", "dir": "rtl",
-            "start_url": "/", "display": "standalone", "background_color": "#f5f6fb", "theme_color": "#4f46e5",
+            "name": "קבלה — הנהלת חשבונות אוטומטית", "short_name": "קבלה", "lang": "he", "dir": "rtl",
+            "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#00a862",
             "icons": [{"src": icon, "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]},
             media_type="application/manifest+json")
 
     @app.get("/api/v1/me")
-    def me(p: Principal = Depends(principal)):
+    def me(s=Depends(session), p: Principal = Depends(principal)):
         """מי אני ומה מותר לי — כדי שהממשק יציג רק פעולות שמותרות."""
+        from .db import User
+        u = s.get(User, p.user_id) if p.user_id else None
         return {"name": p.name, "role": p.role, "is_admin": p.is_admin, "can_sign": p.can_sign,
-                "businesses": sorted(p.businesses) if p.businesses is not None else None}
+                "businesses": sorted(p.businesses) if p.businesses is not None else None,
+                "user": accounts.user_out(u) if u else None, "demo": demo}
 
     @app.get("/api/v1/dashboard")
     def dashboard(s=Depends(session), p: Principal = Depends(principal)):
@@ -320,10 +335,14 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
 
     # --- עסקים -----------------------------------------------------------------
     @app.post("/api/v1/businesses", response_model=BusinessOut, status_code=201)
-    def create_business(body: BusinessIn, s=Depends(session), who=Depends(actor), _admin=Depends(require_admin)):
+    def create_business(body: BusinessIn, s=Depends(session), p: Principal = Depends(principal),
+                        _signer=Depends(require_signer)):
         if s.scalar(select(Business).where(Business.vat_id == body.vat_id.zfill(9))):
             raise services.Conflict("עסק עם מספר עוסק זה כבר קיים")
-        return biz_out(services.create_business(s, body, who))
+        biz = services.create_business(s, body, p.name or "anonymous")
+        accounts.grant(s, p.user_id, biz.id)
+        s.commit()
+        return biz_out(biz)
 
     @app.get("/api/v1/businesses", response_model=list[BusinessOut])
     def list_businesses(s=Depends(session), who=Depends(actor), p: Principal = Depends(principal)):
@@ -874,7 +893,8 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
     def vendor_rules(bid: int, s=Depends(session), who=Depends(actor)):
         from .db import VendorRule
         services.get(s, Business, bid)
-        return [{"id": r.id, "vendor_id": r.vendor_id, "vendor_name": r.vendor_name, "category": r.category}
+        return [{"id": r.id, "vendor_id": r.vendor_id, "vendor_name": r.vendor_name, "category": r.category,
+                 "level": r.level or "auto"}
                 for r in s.scalars(select(VendorRule).where(VendorRule.business_id == bid))]
 
     @app.delete("/api/v1/vendor-rules/{rid}")
@@ -966,5 +986,9 @@ def create_app(database_url: str | None = None, api_key: str | None = None,
         rows = s.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(limit))
         return [{c.name: getattr(a, c.name) for c in AuditLog.__table__.columns} for a in rows]
 
+    from . import workspace_api
+    workspace_api.register(app, session=session, principal=principal, actor=actor, require_admin=require_admin,
+                           ingest_files=_ingest_files, notify=_notify, limiter=limiter, limits=limits,
+                           client_ip=client_ip, demo=demo)
     return app
 
