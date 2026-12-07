@@ -69,11 +69,15 @@ def test_actor_comes_from_key_when_user_map_configured():
     assert {a["actor"] for a in log} == {"יהודה"}
 
 
-def test_app_refuses_to_start_without_key(monkeypatch):
+def test_without_keys_every_api_call_requires_sign_in(monkeypatch):
+    """בלי מפתחות המערכת עובדת במשתמשים וסיסמאות: שום נתון לא נפתח בלי כניסה."""
     monkeypatch.delenv("CPA_AI_API_KEY", raising=False)
+    monkeypatch.delenv("CPA_AI_USERS", raising=False)
     monkeypatch.delenv("CPA_AI_ALLOW_INSECURE", raising=False)
-    with pytest.raises(RuntimeError):
-        create_app("sqlite://")
+    c = TestClient(create_app("sqlite://"))
+    assert c.get("/api/v1/businesses").status_code == 401
+    assert c.get("/api/v1/me").status_code == 401
+    assert c.post("/api/v1/businesses", json={"name": "א", "vat_id": "037544129", "owner_name": "ב"}).status_code == 401
 
 
 def test_tax_table_not_marked_verified():

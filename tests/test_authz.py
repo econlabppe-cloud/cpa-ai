@@ -95,11 +95,12 @@ def test_own_business_is_fully_usable(env):
     assert c.get("/api/v1/businesses/1/home", headers=C1).status_code == 200
 
 
-def test_only_admin_creates_businesses_and_reads_the_global_audit(env):
+def test_clients_cannot_create_businesses_and_only_admin_reads_the_global_audit(env):
+    """רו"ח פותח תיקי לקוחות; לקוח לא. היומן הכללי — למנהל בלבד."""
     c, _ = env
     body = {"name": "x", "vat_id": "123456782", "owner_name": "y"}
     assert c.post("/api/v1/businesses", headers=C1, json=body).status_code == 403
-    assert c.post("/api/v1/businesses", headers=ACC, json=body).status_code == 403
+    assert c.post("/api/v1/businesses", headers=ACC, json=body).status_code == 201
     assert c.get("/api/v1/audit", headers=C1).status_code == 403
     assert c.get("/api/v1/audit/verify", headers=ACC).status_code == 403
     assert c.get("/api/v1/audit", headers=ADMIN).status_code == 200

@@ -109,6 +109,14 @@ def vendor_category(s: Session, business_id: int, vendor_id: str | None) -> str 
     return rule.category if rule else None
 
 
+def vendor_level(s: Session, business_id: int, vendor_id: str | None) -> str | None:
+    if not vendor_id:
+        return None
+    rule = s.scalar(select(VendorRule).where(VendorRule.business_id == business_id,
+                                              VendorRule.vendor_id == vendor_id.zfill(9)))
+    return rule.level if rule else None
+
+
 # ערוצים שכל מי שמחזיק בכתובת יכול לשלוח אליהם (מייל). WhatsApp מאומת לפי מספר הבעלים וחתימת Meta
 UNTRUSTED_SOURCES = {"email"}
 ANOMALY_MIN_HISTORY = 3
@@ -152,6 +160,7 @@ def _store_expense(s: Session, biz: Business, extracted: ExtractedDocument, extr
     force_review: טקסט ממצא שמכריח בדיקה אנושית (למשל תמונה שלא חולצה)."""
     period_date, locked = reporting_period(s, biz.id, extracted.doc_date)
     remembered = vendor_category(s, biz.id, extracted.vendor_id)
+    vendor_review = vendor_level(s, biz.id, extracted.vendor_id) == "review"
     decision = engine.evaluate_expense(extracted, remembered, report_date=period_date)
     findings = list(decision.findings)
     if period_date:
@@ -166,6 +175,10 @@ def _store_expense(s: Session, biz: Business, extracted: ExtractedDocument, extr
         findings.append({"code": "VENDOR_MEMORY", "severity": "info",
                          "message": f"הסיווג נלקח מזיכרון הספק (קבעת בעבר: {remembered})", "source": ""})
     needs_review = decision.needs_human_review
+    if vendor_review:
+        findings.append({"code": "VENDOR_ALWAYS_REVIEW", "severity": "warning", "source": "",
+                         "message": "הספק מוגדר 'בדיקה תמיד' — כל מסמך ממנו נבדק ידנית"})
+        needs_review = True
     history = _history_checks(s, biz.id, extracted, (meta or {}).get("source", "manual"))
     if history:
         findings.extend(history)

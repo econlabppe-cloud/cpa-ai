@@ -13,6 +13,7 @@ class Principal:
     name: str | None
     role: str = "admin"
     businesses: frozenset[int] | None = None  # None = כל העסקים
+    user_id: int | None = None  # משתמש עם סיסמה (None = מפתח API)
 
     def can_access(self, business_id: int) -> bool:
         return self.businesses is None or business_id in self.businesses
@@ -27,7 +28,7 @@ class Principal:
         return self.role in ("admin", "accountant")
 
     def with_name(self, name: str) -> "Principal":
-        return Principal(name, self.role, self.businesses)
+        return Principal(name, self.role, self.businesses, self.user_id)
 
 
 def parse_users(raw: dict | None) -> dict[str, Principal]:
